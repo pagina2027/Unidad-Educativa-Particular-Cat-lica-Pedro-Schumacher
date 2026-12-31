@@ -391,27 +391,18 @@ if (copyPhoneBtn) {
       copyPhoneBtn.innerHTML = msg;
       setTimeout(function () { copyPhoneBtn.innerHTML = original; }, 2000);
     };
-    const fallbackCopy = function () {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = phone;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        setFeedback('¡Copiado!');
-      } catch (e) {
-        setFeedback('No se pudo copiar');
-      }
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(phone).then(function () {
-        setFeedback('¡Copiado!');
-      }).catch(function () {
-        fallbackCopy();
-      });
-    } else {
-      fallbackCopy();
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = phone;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      setFeedback(ok ? '¡Copiado!' : 'No se pudo copiar');
+    } catch (e) {
+      setFeedback('No se pudo copiar');
     }
   });
 }

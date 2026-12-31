@@ -10,6 +10,13 @@
     jeep: 'https://www.coopjeep.fin.ec/'
   };
 
+  const BANK_LOGOS = {
+    pichincha: './banco-pichincha.png',
+    guayaquil: './banco-guayaquil.png',
+    banecuador: './banecuador.png',
+    jeep: './cooperativa-jeep.png'
+  };
+
   const BANK_INFO = {
     pichincha: {
       nombre: 'Banco Pichincha',
@@ -144,6 +151,13 @@
     setText('bankTipo', bank.tipo);
     setText('bankCuenta', bank.cuenta);
     setText('bankCorreo', bank.correo);
+
+    const panelLogo = $('bankPanelLogo');
+    if (panelLogo && BANK_LOGOS[m]) {
+      panelLogo.src = BANK_LOGOS[m];
+      panelLogo.alt = 'Logo ' + bank.nombre;
+      panelLogo.style.display = '';
+    }
 
     const directLink = $('bankOpenLink');
     if (directLink) {

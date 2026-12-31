@@ -41,6 +41,7 @@
       <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
         <a href="#institucion">Institución</a>
+        <a href="#ubicacion">Ubicación</a>
         <a href="#proceso">Cómo pagar</a>
         <a href="#pago" class="nav-cta">Ir a pagar</a>
       </nav>
@@ -64,14 +65,20 @@
     </section>
 
     <section id="institucion" class="section">
-      <div class="container">
-        <p class="section-kicker">Tosagua · Manabí · REAP</p>
-        <h2>Más de 7 décadas de historia y tradición</h2>
-        <p>
-          La U.E.P.C. Pedro Schumacher acompaña la formación académica y pastoral de sus estudiantes.
-          Este portal opera bajo un modelo de recaudación asistida: el folio no acredita el pago por sí solo
-          hasta que se verifique la transferencia y el comprobante.
-        </p>
+      <div class="container institution-grid">
+        <div>
+          <p class="section-kicker">Tosagua · Manabí · REAP</p>
+          <h2>Más de 7 décadas de historia y tradición</h2>
+          <p>
+            La U.E.P.C. Pedro Schumacher acompaña la formación académica, deportiva y pastoral de sus estudiantes
+            bajo la protección de la Virgen. Este portal opera bajo un modelo de recaudación asistida: el folio no
+            acredita el pago por sí solo hasta que se verifique la transferencia y el comprobante.
+          </p>
+        </div>
+        <figure class="media-card">
+          <img src="./proyecto-1.png" alt="Imagen pastoral y de la Virgen · U.E.P.C. Pedro Schumacher" onerror="this.closest('figure').style.display='none'" />
+          <figcaption>Identidad pastoral y comunitaria · Pedro Schumacher</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -191,18 +198,22 @@
             <div class="bank-options">
               <label class="bank-option">
                 <input type="radio" name="metodoPago" value="pichincha" checked />
+                <img src="./banco-pichincha.png" alt="" class="bank-option-logo" onerror="this.style.display='none'" />
                 <span>Banco Pichincha</span>
               </label>
               <label class="bank-option">
                 <input type="radio" name="metodoPago" value="guayaquil" />
+                <img src="./banco-guayaquil.png" alt="" class="bank-option-logo" onerror="this.style.display='none'" />
                 <span>Banco Guayaquil</span>
               </label>
               <label class="bank-option">
                 <input type="radio" name="metodoPago" value="banecuador" />
+                <img src="./banecuador.png" alt="" class="bank-option-logo" onerror="this.style.display='none'" />
                 <span>BanEcuador B.P.</span>
               </label>
               <label class="bank-option">
                 <input type="radio" name="metodoPago" value="jeep" />
+                <img src="./cooperativa-jeep.png" alt="" class="bank-option-logo" onerror="this.style.display='none'" />
                 <span>Cooperativa Jeep</span>
               </label>
             </div>
@@ -237,7 +248,10 @@
           </div>
 
           <div id="bankPanel" class="bank-panel">
-            <h3 id="bankPanelName">Banco Pichincha</h3>
+            <div class="bank-panel-head">
+              <img id="bankPanelLogo" src="./banco-pichincha.png" alt="" class="bank-panel-logo" onerror="this.style.display='none'" />
+              <h3 id="bankPanelName">Banco Pichincha</h3>
+            </div>
             <dl class="bank-details">
               <div>
                 <dt>Beneficiario</dt>
@@ -277,6 +291,31 @@
             </a>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="section section-alt">
+      <div class="container location-grid">
+        <div>
+          <p class="section-kicker">Sede institucional</p>
+          <h2>Ubicación en Tosagua, Manabí</h2>
+          <p>
+            Unidad Educativa Particular Católica Pedro Schumacher · Tosagua, Manabí, Ecuador.
+          </p>
+          <a
+            class="btn btn-primary maps-btn"
+            href="https://www.google.com/maps/search/?api=1&query=Unidad+Educativa+Particular+Catolica+Pedro+Schumacher+Tosagua+Manabi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="./ver-en-google.png" alt="" class="maps-badge" onerror="this.style.display='none'" />
+            <span>Ver en Google Maps</span>
+          </a>
+        </div>
+        <figure class="media-card">
+          <img src="./ubicacion.png" alt="Mapa de ubicación de U.E.P.C. Pedro Schumacher en Tosagua" onerror="this.closest('figure').style.display='none'" />
+          <figcaption>Referencia geográfica · Tosagua, Manabí</figcaption>
+        </figure>
       </div>
     </section>
   </main>

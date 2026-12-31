@@ -387,12 +387,11 @@ if (copyPhoneBtn) {
   copyPhoneBtn.addEventListener('click', function () {
     const phone = '(05) 233-0149';
     const original = copyPhoneBtn.innerHTML;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(phone).then(function () {
-        copyPhoneBtn.innerHTML = '¡Copiado!';
-        setTimeout(function () { copyPhoneBtn.innerHTML = original; }, 2000);
-      }).catch(function () { copyPhoneBtn.innerHTML = 'No se pudo copiar'; });
-    } else {
+    const setFeedback = function (msg) {
+      copyPhoneBtn.innerHTML = msg;
+      setTimeout(function () { copyPhoneBtn.innerHTML = original; }, 2000);
+    };
+    const fallbackCopy = function () {
       try {
         const ta = document.createElement('textarea');
         ta.value = phone;
@@ -400,11 +399,19 @@ if (copyPhoneBtn) {
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        copyPhoneBtn.innerHTML = '¡Copiado!';
-        setTimeout(function () { copyPhoneBtn.innerHTML = original; }, 2000);
+        setFeedback('¡Copiado!');
       } catch (e) {
-        copyPhoneBtn.innerHTML = 'No se pudo copiar';
+        setFeedback('No se pudo copiar');
       }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phone).then(function () {
+        setFeedback('¡Copiado!');
+      }).catch(function () {
+        fallbackCopy();
+      });
+    } else {
+      fallbackCopy();
     }
   });
 }

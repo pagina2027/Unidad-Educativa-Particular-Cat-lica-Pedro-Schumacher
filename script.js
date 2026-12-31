@@ -1,15 +1,13 @@
 (function () {
   'use strict';
 
-  const PAYMENT_ENDPOINT = ''; // Opcional: URL HTTPS de Google Apps Script o backend
+  const PAYMENT_ENDPOINT = '';
 
-  // Atajos HTTPS a banca web oficial (verificar vigencia antes de publicar)
   const PAYMENT_LINKS = {
-  pichincha: 'https://www.pichincha.com/',
-  guayaquil: 'https://www.bancoguayaquil.com/',
-  banecuador: 'https://www.banecuador.fin.ec/',
-  jeep: 'https://www.coopjeep.fin.ec/'
-};
+    pichincha: 'https://www.pichincha.com/',
+    guayaquil: 'https://www.bancoguayaquil.com/',
+    banecuador: 'https://www.banecuador.fin.ec/',
+    jeep: 'https://www.coopjeep.fin.ec/'
   };
 
   const BANK_INFO = {
@@ -47,116 +45,67 @@
     }
   };
 
-  function $(id) { return document.getElementById(id); }
-  function setText(id, value) {
-    const el = $(id);
-    if (el) el.textContent = value;
-  }
-  function normalizeText(value) { return String(value || '').trim().replace(/\s+/g, ' '); }
-  function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
-  function isValidNumeric(value, min, max) { return /^\d+$/.test(value) && value.length >= min && value.length <= max; }
-  function isValidName(value) { return /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]+$/.test(value); }
-  function isSafeHttpsUrl(url) {
-    try {
-      const parsed = new URL(String(url || '').trim());
-      return parsed.protocol === 'https:';
-    } catch (e) {
-      return false;
-    }
-  }
-  function formatMoney(value) {
-    const num = Number(value);
-    if (!Number.isFinite(num) || num <= 0) return '$0.00';
-    return '$' + num.toFixed(2);
-  }
-  function getSelectedMethod() {
-    const checked = document.querySelector('input[name="metodoPago"]:checked');
-    return checked ? checked.value : 'pichincha';
-  }
-  function generateFolio() {
-    const now = new Date();
-    const stamp = now.toISOString().slice(2, 10).replace(/-/g, '');
-    const rand = Math.floor(1000 + Math.random() * 9000);
-    return 'PS-' + stamp + '-' + rand;
-  }
+  const $ = (id) => document.getElementById(id);
+  const setText = (id, text) => { const el = $(id); if (el) el.textContent = text; };
+  const norm = (v) => String(v || '').trim().replace(/\s+/g, ' ');
+  const isHttps = (u) => {
+    try { return new URL(String(u || '').trim()).protocol === 'https:'; } catch { return false; }
+  };
+  const money = (v) => {
+    const n = Number(v);
+    return Number.isFinite(n) && n > 0 ? '$' + n.toFixed(2) : '$0.00';
+  };
+  const getMethod = () => {
+    const r = document.querySelector('input[name="metodoPago"]:checked');
+    return r ? r.value : 'pichincha';
+  };
+  const makeFolio = () => {
+    const d = new Date();
+    const stamp = d.toISOString().slice(2, 10).replace(/-/g, '');
+    return 'PS-' + stamp + '-' + Math.floor(1000 + Math.random() * 9000);
+  };
 
-  const menuToggle = $('menuToggle');
-  const mainNav = $('mainNav');
   const form = $('paymentForm');
   const submitBtn = $('submitBtn');
   const btnText = $('submitBtnText');
   const formAlert = $('formAlert');
-  const fieldIds = ['estudiante', 'cedulaEstudiante', 'nivel', 'representante', 'correo', 'telefono', 'concepto', 'mes', 'monto', 'acepto'];
-
   let currentFolio = '—';
 
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', function () {
-      const isOpen = mainNav.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
-    });
-    mainNav.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        mainNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menú');
-      });
-    });
-  }
-
-  function showAlert(message, type) {
+  function showAlert(msg, type) {
     if (!formAlert) return;
-    formAlert.textContent = message;
+    formAlert.textContent = msg;
     formAlert.className = 'form-alert is-visible is-' + type;
-  }
-  function clearAlert() {
-    if (!formAlert) return;
-    formAlert.textContent = '';
-    formAlert.className = 'form-alert';
+    formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  function setFieldError(id, message) {
-    const errorEl = $('err-' + id);
-    const field = $(id);
-    if (errorEl) errorEl.textContent = message;
-    if (field) {
-      if (message) {
-        field.classList.add('has-error');
-        field.setAttribute('aria-invalid', 'true');
-      } else {
-        field.classList.remove('has-error');
-        field.removeAttribute('aria-invalid');
-      }
+  function setErr(id, msg) {
+    const err = $('err-' + id);
+    const el = $(id);
+    if (err) err.textContent = msg;
+    if (el) {
+      el.classList.toggle('has-error', Boolean(msg));
+      if (msg) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
     }
-  }
-  function clearAllErrors() {
-    fieldIds.forEach(function (id) { setFieldError(id, ''); });
-    setFieldError('metodoPago', '');
   }
 
   function updateSummary() {
-    const estudianteEl = $('estudiante');
-    const nivelEl = $('nivel');
-    const conceptoEl = $('concepto');
-    const mesEl = $('mes');
-    const montoEl = $('monto');
-    const method = getSelectedMethod();
-    const bank = BANK_INFO[method];
-
+    const m = getMethod();
+    const bank = BANK_INFO[m];
     setText('sum-folio', currentFolio);
-    setText('sum-estudiante', estudianteEl ? (normalizeText(estudianteEl.value) || '—') : '—');
-    setText('sum-nivel', (nivelEl && nivelEl.value) || '—');
-    setText('sum-concepto', (conceptoEl && conceptoEl.value) || '—');
-    setText('sum-mes', (mesEl && mesEl.value) || '—');
+    setText('sum-estudiante', norm($('estudiante')?.value) || '—');
+    setText('sum-nivel', $('nivel')?.value || '—');
+    setText('sum-concepto', $('concepto')?.value || '—');
+    setText('sum-mes', $('mes')?.value || '—');
     setText('sum-metodo', bank ? bank.nombre : '—');
-    setText('sum-monto', formatMoney(montoEl ? montoEl.value : 0));
+    setText('sum-monto', money($('monto')?.value));
   }
 
   function updateBankUI() {
-    const method = getSelectedMethod();
-    const bank = BANK_INFO[method] || BANK_INFO.pichincha;
-    const hasLink = isSafeHttpsUrl(PAYMENT_LINKS[method]);
+    const m = getMethod();
+    const bank = BANK_INFO[m] || BANK_INFO.pichincha;
+    const url = PAYMENT_LINKS[m];
+    const ok = isHttps(url);
 
     setText('bankPanelName', bank.nombre);
     setText('bankBeneficiario', bank.beneficiario);
@@ -165,197 +114,119 @@
     setText('bankCuenta', bank.cuenta);
     setText('bankCorreo', bank.correo);
 
-    if (btnText) {
-      btnText.textContent = hasLink
-        ? 'Generar folio e ir a ' + bank.nombre
-        : 'Generar folio y ver datos';
+    const directLink = $('bankOpenLink');
+    if (directLink) {
+      if (ok) {
+        directLink.href = url;
+        directLink.textContent = 'Abrir portal de ' + bank.nombre;
+        directLink.style.display = '';
+      } else {
+        directLink.removeAttribute('href');
+        directLink.style.display = 'none';
+      }
     }
+    if (btnText) btnText.textContent = 'Generar folio y ver datos';
   }
 
-  function validateForm() {
+  function validate() {
     const data = {
-      estudiante: normalizeText(($('estudiante') && $('estudiante').value) || ''),
-      cedulaEstudiante: normalizeText(($('cedulaEstudiante') && $('cedulaEstudiante').value) || ''),
-      nivel: (($('nivel') && $('nivel').value) || '').trim(),
-      representante: normalizeText(($('representante') && $('representante').value) || ''),
-      correo: normalizeText(($('correo') && $('correo').value) || ''),
-      telefono: normalizeText(($('telefono') && $('telefono').value) || ''),
-      concepto: (($('concepto') && $('concepto').value) || '').trim(),
-      mes: (($('mes') && $('mes').value) || '').trim(),
-      monto: (($('monto') && $('monto').value) || '').trim(),
-      referencia: normalizeText(($('referencia') && $('referencia').value) || ''),
-      acepto: Boolean($('acepto') && $('acepto').checked),
-      metodoPago: getSelectedMethod()
+      estudiante: norm($('estudiante')?.value),
+      cedula: norm($('cedulaEstudiante')?.value),
+      nivel: ($('nivel')?.value || '').trim(),
+      representante: norm($('representante')?.value),
+      correo: norm($('correo')?.value),
+      telefono: norm($('telefono')?.value),
+      concepto: ($('concepto')?.value || '').trim(),
+      mes: ($('mes')?.value || '').trim(),
+      monto: ($('monto')?.value || '').trim(),
+      referencia: norm($('referencia')?.value),
+      acepto: Boolean($('acepto')?.checked),
+      metodo: getMethod()
     };
 
-    let isValid = true;
-    clearAllErrors();
+    ['estudiante', 'cedulaEstudiante', 'nivel', 'representante', 'correo', 'telefono', 'concepto', 'mes', 'monto', 'acepto', 'metodoPago']
+      .forEach((id) => setErr(id, ''));
 
-    if (!data.estudiante || data.estudiante.length < 5 || !isValidName(data.estudiante)) {
-      setFieldError('estudiante', 'Ingrese el nombre completo válido del estudiante.');
-      isValid = false;
-    }
-    if (!isValidNumeric(data.cedulaEstudiante, 10, 15)) {
-      setFieldError('cedulaEstudiante', 'Ingrese una cédula o ID válido (10 a 15 dígitos).');
-      isValid = false;
-    }
-    if (!data.nivel) { setFieldError('nivel', 'Seleccione el nivel educativo.'); isValid = false; }
-    if (!data.representante || data.representante.length < 5 || !isValidName(data.representante)) {
-      setFieldError('representante', 'Ingrese el nombre completo válido del representante.');
-      isValid = false;
-    }
-    if (!isValidEmail(data.correo)) {
-      setFieldError('correo', 'Ingrese un correo electrónico válido.');
-      isValid = false;
-    }
-    if (!isValidNumeric(data.telefono, 7, 15)) {
-      setFieldError('telefono', 'Ingrese un teléfono válido (7 a 15 dígitos).');
-      isValid = false;
-    }
-    if (!data.concepto) { setFieldError('concepto', 'Seleccione un concepto de pago.'); isValid = false; }
-    if (!data.mes) { setFieldError('mes', 'Seleccione el mes o período.'); isValid = false; }
-
-    const montoNum = Number(data.monto);
-    if (!Number.isFinite(montoNum) || montoNum <= 0 || montoNum > 10000) {
-      setFieldError('monto', 'Ingrese un monto válido entre $1.00 y $10,000.00.');
-      isValid = false;
-    }
-    if (!data.metodoPago) { setFieldError('metodoPago', 'Seleccione un método de pago.'); isValid = false; }
-    if (!data.acepto) { setFieldError('acepto', 'Debe confirmar los datos para continuar.'); isValid = false; }
-
-    return { isValid: isValid, data: data };
+    let ok = true;
+    if (data.estudiante.length < 5) { setErr('estudiante', 'Ingrese el nombre completo del estudiante.'); ok = false; }
+    if (!/^\d{10,15}$/.test(data.cedula)) { setErr('cedulaEstudiante', 'Ingrese una cédula o ID válido (10 a 15 dígitos).'); ok = false; }
+    if (!data.nivel) { setErr('nivel', 'Seleccione el nivel educativo.'); ok = false; }
+    if (data.representante.length < 5) { setErr('representante', 'Ingrese el nombre completo del representante.'); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.correo)) { setErr('correo', 'Ingrese un correo válido.'); ok = false; }
+    if (!/^\d{7,15}$/.test(data.telefono)) { setErr('telefono', 'Ingrese un teléfono válido (7 a 15 dígitos).'); ok = false; }
+    if (!data.concepto) { setErr('concepto', 'Seleccione un concepto.'); ok = false; }
+    if (!data.mes) { setErr('mes', 'Seleccione el mes o período.'); ok = false; }
+    const nMonto = Number(data.monto);
+    if (!Number.isFinite(nMonto) || nMonto <= 0 || nMonto > 10000) { setErr('monto', 'Monto entre $1.00 y $10,000.00.'); ok = false; }
+    if (!data.metodo) { setErr('metodoPago', 'Seleccione un método de pago.'); ok = false; }
+    if (!data.acepto) { setErr('acepto', 'Debe confirmar los datos.'); ok = false; }
+    return { ok, data };
   }
 
-  function setLoading(isLoading) {
-    if (!submitBtn || !btnText) return;
-    submitBtn.disabled = isLoading;
-    submitBtn.classList.toggle('is-loading', isLoading);
-    if (isLoading) btnText.textContent = 'Generando folio...';
-    else updateBankUI();
-  }
-
-  async function registrarSolicitud(data, folio) {
-    if (!isSafeHttpsUrl(PAYMENT_ENDPOINT)) return { skipped: true };
-
-    const bank = BANK_INFO[data.metodoPago] || {};
-    const payload = {
-      folio: folio,
-      fecha: new Date().toLocaleString('es-EC', { timeZone: 'America/Guayaquil' }),
-      estudiante: data.estudiante,
-      cedulaEstudiante: data.cedulaEstudiante,
-      nivel: data.nivel,
-      representante: data.representante,
-      correo: data.correo,
-      telefono: data.telefono,
-      concepto: data.concepto,
-      mes: data.mes,
-      monto: Number(data.monto).toFixed(2),
-      referencia: data.referencia,
-      metodoPago: bank.nombre || data.metodoPago,
-      estado: 'Pendiente de comprobante'
-    };
-
-    const formData = new FormData();
-    Object.keys(payload).forEach(function (key) { formData.append(key, payload[key]); });
-
-    await fetch(PAYMENT_ENDPOINT, { method: 'POST', body: formData, mode: 'no-cors' });
-    return { skipped: false };
-  }
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    event.stopPropagation();
-    clearAlert();
-
-    const result = validateForm();
-    if (!result.isValid) {
-      showAlert('Por favor, corrija los campos marcados antes de continuar.', 'error');
-      const firstInvalid = form && form.querySelector('[aria-invalid="true"], .has-error');
-      if (firstInvalid && firstInvalid.focus) firstInvalid.focus({ preventScroll: false });
+  async function onSubmit(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    const { ok, data } = validate();
+    if (!ok) {
+      showAlert('Revise los campos marcados en rojo antes de generar el folio.', 'error');
       return false;
     }
 
-    const data = result.data;
-    const bank = BANK_INFO[data.metodoPago] || { nombre: 'la entidad seleccionada', correo: 'secretaria@pedroschumacher.edu.ec' };
-    const link = PAYMENT_LINKS[data.metodoPago];
-    const hasLink = isSafeHttpsUrl(link);
-
-    currentFolio = generateFolio();
+    currentFolio = makeFolio();
     updateSummary();
-    setLoading(true);
+    updateBankUI();
 
-    try {
-      await registrarSolicitud(data, currentFolio);
+    const bank = BANK_INFO[data.metodo] || BANK_INFO.pichincha;
+    const url = PAYMENT_LINKS[data.metodo];
 
-      if (hasLink) {
-        const opened = window.open(link, '_blank', 'noopener,noreferrer');
-        if (!opened) {
-          showAlert('Folio ' + currentFolio + ' generado. El navegador bloqueó la ventana emergente; abra ' + link + ' y envíe su comprobante a ' + bank.correo + '.', 'loading');
-        } else {
-          showAlert('Folio ' + currentFolio + ' generado. Se abrió el canal de ' + bank.nombre + ' en una pestaña nueva; envíe su comprobante a ' + bank.correo + '.', 'success');
-        }
-      } else {
-        showAlert('Folio ' + currentFolio + ' generado. Realice la transferencia en ' + bank.nombre + ' con los datos mostrados y envíe su comprobante a ' + bank.correo + '.', 'success');
-      }
-
-      const bankPanel = $('bankPanel');
-      if (bankPanel && bankPanel.scrollIntoView) {
-        bankPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    } catch (error) {
-      console.error('Error al generar folio:', error);
-      showAlert('No se pudo registrar el folio en el servidor externo, pero puede conservar el folio ' + currentFolio + ' y contactar a secretaría al (05) 233-0149.', 'error');
-    } finally {
-      setLoading(false);
+    if (isHttps(PAYMENT_ENDPOINT)) {
+      try {
+        const fd = new FormData();
+        Object.entries({ ...data, folio: currentFolio, metodoPago: bank.nombre }).forEach(([k, v]) => fd.append(k, v));
+        await fetch(PAYMENT_ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors' });
+      } catch (_) {}
     }
 
+    showAlert(
+      'Folio ' + currentFolio + ' generado. Copie los datos de ' + bank.nombre +
+      ', transfiera desde su banca y envíe el comprobante a ' + bank.correo +
+      (isHttps(url) ? ' (o use el enlace directo en el panel).' : '.'),
+      'success'
+    );
+    $('bankPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return false;
   }
 
-  document.querySelectorAll('.copy-btn').forEach(function (btn) {
-    btn.addEventListener('click', async function () {
+  if (form) {
+    form.removeAttribute('action');
+    form.addEventListener('submit', onSubmit);
+  }
+  if (submitBtn && (!form || submitBtn.type !== 'submit')) {
+    submitBtn.addEventListener('click', onSubmit);
+  }
+
+  document.querySelectorAll('input[name="metodoPago"]').forEach((r) => {
+    r.addEventListener('change', () => { setErr('metodoPago', ''); updateBankUI(); updateSummary(); });
+  });
+  ['estudiante', 'nivel', 'concepto', 'mes', 'monto'].forEach((id) => {
+    const el = $(id);
+    if (el) el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', updateSummary);
+  });
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
       const target = $(btn.getAttribute('data-copy-target'));
       if (!target) return;
-      const text = target.textContent.trim();
+      const txt = target.textContent.trim();
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(txt);
         const prev = btn.textContent;
         btn.textContent = 'Copiado';
-        setTimeout(function () { btn.textContent = prev; }, 1600);
-      } catch (e) {
-        showAlert('Copie manualmente el valor: ' + text, 'loading');
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      } catch {
+        showAlert('Copie manualmente: ' + txt, 'loading');
       }
     });
   });
-
-  if (form) {
-    form.setAttribute('action', 'javascript:void(0);');
-    form.addEventListener('submit', handleSubmit, true);
-
-    ['estudiante', 'nivel', 'concepto', 'mes', 'monto'].forEach(function (id) {
-      const el = $(id);
-      if (!el) return;
-      const evt = (el.tagName === 'SELECT') ? 'change' : 'input';
-      el.addEventListener(evt, updateSummary);
-    });
-
-    document.querySelectorAll('input[name="metodoPago"]').forEach(function (radio) {
-      radio.addEventListener('change', function () {
-        setFieldError('metodoPago', '');
-        updateBankUI();
-        updateSummary();
-      });
-    });
-
-    fieldIds.forEach(function (id) {
-      const el = $(id);
-      if (!el) return;
-      const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
-      el.addEventListener(evt, function () {
-        if (el.classList && el.classList.contains('has-error')) setFieldError(id, '');
-      });
-    });
-  }
 
   updateSummary();
   updateBankUI();

@@ -17,11 +17,12 @@
 
 const PAYMENT_ENDPOINT = 'PEGA_AQUI_TU_URL'; // Opcional: para registrar solicitudes
 
+// Enlaces oficiales (canales de pago) de cada entidad. Si la institución tiene un link de recaudo/botón de pagos específico, reemplázalo aquí.
 const PAYMENT_LINKS = {
-  pichincha: 'PEGA_AQUI_LINK_PICHINCHA',   // Ej.: link oficial de recaudacion / boton de pagos
-  guayaquil: 'PEGA_AQUI_LINK_GUAYAQUIL',
-  banecuador: 'PEGA_AQUI_LINK_BANECUADOR',
-  jeep: 'PEGA_AQUI_LINK_JEEP'
+  pichincha: 'https://www.pichincha.com/pago-servicios/personas-pagos',   // Pago de Servicios (oficial)
+  guayaquil: 'https://www.bancoguayaquil.com/pago-de-servicios/',          // Pago de Servicios (oficial)
+  banecuador: 'https://www.banecuador.fin.ec/todo-pago/',                  // Todo Pago (oficial)
+  jeep: 'https://www.jep.coop/app/jepvirtual/'                             // JEPVirtual (oficial)
 };
 
 const BANK_INFO = {

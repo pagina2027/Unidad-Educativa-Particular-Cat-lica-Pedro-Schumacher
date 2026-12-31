@@ -17,7 +17,7 @@
       ruc: 'Pendiente de contrato',
       tipo: 'Pendiente de contrato',
       cuenta: 'Pendiente de contrato',
-      correo: 'secretaria@pedroschumacher.edu.ec'
+      correo: 'Pendiente de contrato'
     },
     guayaquil: {
       nombre: 'Banco Guayaquil',
@@ -25,7 +25,7 @@
       ruc: 'Pendiente de contrato',
       tipo: 'Pendiente de contrato',
       cuenta: 'Pendiente de contrato',
-      correo: 'secretaria@pedroschumacher.edu.ec'
+      correo: 'Pendiente de contrato'
     },
     banecuador: {
       nombre: 'BanEcuador B.P.',
@@ -33,7 +33,7 @@
       ruc: 'Pendiente de contrato',
       tipo: 'Pendiente de contrato',
       cuenta: 'Pendiente de contrato',
-      correo: 'secretaria@pedroschumacher.edu.ec'
+      correo: 'Pendiente de contrato'
     },
     jeep: {
       nombre: 'Cooperativa Jeep',
@@ -41,36 +41,36 @@
       ruc: 'Pendiente de contrato',
       tipo: 'Pendiente de contrato',
       cuenta: 'Pendiente de contrato',
-      correo: 'secretaria@pedroschumacher.edu.ec'
+      correo: 'Pendiente de contrato'
     }
   };
 
-  function $(id) { return document.getElementById(id); }
-  function setText(id, value) {
+  const $ = (id) => document.getElementById(id);
+  const setText = (id, value) => {
     const el = $(id);
     if (el) el.textContent = value;
-  }
-  function norm(v) { return String(v || '').trim().replace(/\s+/g, ' '); }
-  function isHttps(u) {
+  };
+  const norm = (v) => String(v || '').trim().replace(/\s+/g, ' ');
+  const isHttps = (u) => {
     try {
       return new URL(String(u || '').trim()).protocol === 'https:';
     } catch (e) {
       return false;
     }
-  }
-  function money(v) {
+  };
+  const money = (v) => {
     const n = Number(v);
     return Number.isFinite(n) && n > 0 ? '$' + n.toFixed(2) : '$0.00';
-  }
-  function getMethod() {
+  };
+  const getMethod = () => {
     const r = document.querySelector('input[name="metodoPago"]:checked');
     return r ? r.value : 'pichincha';
-  }
-  function makeFolio() {
+  };
+  const makeFolio = () => {
     const d = new Date();
     const stamp = d.toISOString().slice(2, 10).replace(/-/g, '');
     return 'PS-' + stamp + '-' + Math.floor(1000 + Math.random() * 9000);
-  }
+  };
 
   const menuToggle = $('menuToggle');
   const mainNav = $('mainNav');
@@ -86,13 +86,13 @@
   let currentFolio = '—';
 
   if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', function () {
+    menuToggle.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('is-open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
     });
-    mainNav.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener('click', function () {
+    mainNav.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
         mainNav.classList.remove('is-open');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Abrir menú');
@@ -124,12 +124,12 @@
     const m = getMethod();
     const bank = BANK_INFO[m];
     setText('sum-folio', currentFolio);
-    setText('sum-estudiante', norm($('estudiante') && $('estudiante').value) || '—');
-    setText('sum-nivel', ($('nivel') && $('nivel').value) || '—');
-    setText('sum-concepto', ($('concepto') && $('concepto').value) || '—');
-    setText('sum-mes', ($('mes') && $('mes').value) || '—');
+    setText('sum-estudiante', norm($('estudiante')?.value) || '—');
+    setText('sum-nivel', $('nivel')?.value || '—');
+    setText('sum-concepto', $('concepto')?.value || '—');
+    setText('sum-mes', $('mes')?.value || '—');
     setText('sum-metodo', bank ? bank.nombre : '—');
-    setText('sum-monto', money($('monto') && $('monto').value));
+    setText('sum-monto', money($('monto')?.value));
   }
 
   function updateBankUI() {
@@ -161,21 +161,21 @@
 
   function validate() {
     const data = {
-      estudiante: norm($('estudiante') && $('estudiante').value),
-      cedula: norm($('cedulaEstudiante') && $('cedulaEstudiante').value),
-      nivel: (($('nivel') && $('nivel').value) || '').trim(),
-      representante: norm($('representante') && $('representante').value),
-      correo: norm($('correo') && $('correo').value),
-      telefono: norm($('telefono') && $('telefono').value),
-      concepto: (($('concepto') && $('concepto').value) || '').trim(),
-      mes: (($('mes') && $('mes').value) || '').trim(),
-      monto: (($('monto') && $('monto').value) || '').trim(),
-      referencia: norm($('referencia') && $('referencia').value),
-      acepto: Boolean($('acepto') && $('acepto').checked),
+      estudiante: norm($('estudiante')?.value),
+      cedula: norm($('cedulaEstudiante')?.value),
+      nivel: ($('nivel')?.value || '').trim(),
+      representante: norm($('representante')?.value),
+      correo: norm($('correo')?.value),
+      telefono: norm($('telefono')?.value),
+      concepto: ($('concepto')?.value || '').trim(),
+      mes: ($('mes')?.value || '').trim(),
+      monto: ($('monto')?.value || '').trim(),
+      referencia: norm($('referencia')?.value),
+      acepto: Boolean($('acepto')?.checked),
       metodo: getMethod()
     };
 
-    fieldIds.concat('metodoPago').forEach(function (id) { setErr(id, ''); });
+    fieldIds.concat('metodoPago').forEach((id) => setErr(id, ''));
 
     let ok = true;
     if (data.estudiante.length < 5) { setErr('estudiante', 'Ingrese el nombre completo del estudiante.'); ok = false; }
@@ -190,7 +190,7 @@
     if (!Number.isFinite(nMonto) || nMonto <= 0 || nMonto > 10000) { setErr('monto', 'Monto entre $1.00 y $10,000.00.'); ok = false; }
     if (!data.metodo) { setErr('metodoPago', 'Seleccione un método de pago.'); ok = false; }
     if (!data.acepto) { setErr('acepto', 'Debe confirmar los datos.'); ok = false; }
-    return { ok: ok, data: data };
+    return { ok, data };
   }
 
   async function onSubmit(e) {
@@ -202,8 +202,8 @@
     const res = validate();
     if (!res.ok) {
       showAlert('Revise los campos marcados en rojo antes de generar el folio.', 'error');
-      const firstInvalid = form && form.querySelector('[aria-invalid="true"], .has-error');
-      if (firstInvalid && firstInvalid.focus) firstInvalid.focus();
+      const firstInvalid = form?.querySelector('[aria-invalid="true"], .has-error');
+      if (firstInvalid?.focus) firstInvalid.focus();
       return false;
     }
 
@@ -234,7 +234,7 @@
           referencia: data.referencia,
           metodoPago: bank.nombre
         };
-        Object.keys(payload).forEach(function (k) { fd.append(k, payload[k]); });
+        Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
         await fetch(PAYMENT_ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors' });
       } catch (err) {
         console.error('Error de registro remoto:', err);
@@ -243,13 +243,13 @@
 
     showAlert(
       'Folio ' + currentFolio + ' generado. Copie los datos de ' + bank.nombre +
-      ', transfiera en su banca y envíe el comprobante a ' + bank.correo +
-      (isHttps(url) ? ' (o abra el enlace directo en el panel).' : '.'),
+      ' y realice la transferencia en su banca' +
+      (isHttps(url) ? ' (o use el enlace directo en el panel).' : '.'),
       'success'
     );
 
     const bankPanel = $('bankPanel');
-    if (bankPanel && bankPanel.scrollIntoView) {
+    if (bankPanel?.scrollIntoView) {
       bankPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
@@ -262,30 +262,30 @@
     form.addEventListener('submit', onSubmit);
   }
 
-  document.querySelectorAll('input[name="metodoPago"]').forEach(function (r) {
-    r.addEventListener('change', function () {
+  document.querySelectorAll('input[name="metodoPago"]').forEach((r) => {
+    r.addEventListener('change', () => {
       setErr('metodoPago', '');
       updateBankUI();
       updateSummary();
     });
   });
 
-  ['estudiante', 'nivel', 'concepto', 'mes', 'monto'].forEach(function (id) {
+  ['estudiante', 'nivel', 'concepto', 'mes', 'monto'].forEach((id) => {
     const el = $(id);
     if (el) el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', updateSummary);
   });
 
-  fieldIds.forEach(function (id) {
+  fieldIds.forEach((id) => {
     const el = $(id);
     if (!el) return;
     const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
-    el.addEventListener(evt, function () {
+    el.addEventListener(evt, () => {
       if (el.classList.contains('has-error')) setErr(id, '');
     });
   });
 
-  document.querySelectorAll('.copy-btn').forEach(function (btn) {
-    btn.addEventListener('click', async function () {
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
       const target = $(btn.getAttribute('data-copy-target'));
       if (!target) return;
       const txt = target.textContent.trim();
@@ -293,7 +293,7 @@
         await navigator.clipboard.writeText(txt);
         const prev = btn.textContent;
         btn.textContent = 'Copiado';
-        setTimeout(function () { btn.textContent = prev; }, 1500);
+        setTimeout(() => { btn.textContent = prev; }, 1500);
       } catch (err) {
         showAlert('Copie manualmente: ' + txt, 'loading');
       }

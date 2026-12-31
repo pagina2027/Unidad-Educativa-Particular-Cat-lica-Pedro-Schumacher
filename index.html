@@ -1,548 +1,290 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portal de registro y recaudación asistida de colegiaturas de la Unidad Educativa Particular Católica Pedro Schumacher, Tosagua.">
-  <meta name="theme-color" content="#123a63">
-  <title>Pago de Colegiaturas | U.E.P.C. Pedro Schumacher</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de recaudación asistida | U.E.P.C. Pedro Schumacher</title>
+  <meta name="description" content="Recaudación asistida de matrícula y pensiones de la Unidad Educativa Particular Católica Pedro Schumacher (Tosagua, Manabí)." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <p class="topbar-text">
-        <span class="topbar-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
-        </span>
-        Portal de recaudación asistida &bull; Unidad Educativa Particular Católica
-      </p>
-      <p class="topbar-text topbar-text--right">Secretaría: (05) 233-0149</p>
-    </div>
-  </div>
-
+<body id="inicio">
   <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span>Portal de recaudación asistida · Unidad Educativa Particular Católica Pedro Schumacher</span>
+        <span>Secretaría: (05) 233-0149 · secretaria@pedroschumacher.edu.ec</span>
+      </div>
+    </div>
+
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Inicio - Unidad Educativa Particular Católica Pedro Schumacher">
-        <img class="brand-logo" src="escudo.png" alt="Escudo de la Unidad Educativa Particular Católica Pedro Schumacher" width="72" height="85">
-        <div class="brand-text">
-          <p class="brand-kicker">Unidad Educativa Particular Católica</p>
-          <p class="brand-name">Pedro Schumacher</p>
-          <p class="brand-motto">Oración, Estudio y Deporte</p>
-        </div>
+      <a class="brand" href="#inicio">
+        <img src="escudo.png" alt="Escudo U.E.P.C. Pedro Schumacher" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-kicker">Unidad Educativa Particular Católica</span>
+          <strong class="brand-name">Pedro Schumacher</strong>
+          <em class="brand-motto">Oración, Estudio y Deporte</em>
+        </span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mainNav"
+        aria-label="Abrir menú"
+      >
+        Menú
       </button>
 
-      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
-        <a class="nav-link" href="#identidad">Nuestra identidad</a>
-        <a class="nav-link" href="#expoemprende">EXPOEMPRENDE</a>
-        <a class="nav-link" href="#pagos">Pagar colegiatura</a>
-        <a class="nav-link" href="#ubicacion">Ubicación</a>
-        <a class="nav-link nav-link--cta" href="#pagos">Realizar pago</a>
+      <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#institucion">Institución</a>
+        <a href="#proceso">Cómo pagar</a>
+        <a href="#pago" class="nav-cta">Ir a pagar</a>
       </nav>
     </div>
   </header>
 
-  <main id="inicio">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-overlay" aria-hidden="true"></div>
+  <main>
+    <section class="hero">
       <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow eyebrow--light">Portal institucional de recaudación</p>
-          <h1 id="hero-title" class="hero-title">Pago de colegiaturas <span class="hero-title-accent">seguro y confiable</span></h1>
-          <p class="hero-lead">
-            Registre su orden de pago y acceda a los canales de la <strong>Unidad Educativa Particular Católica Pedro Schumacher</strong>
-            para matrícula y pensiones desde cualquier dispositivo.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#pagos">Ir a pagar</a>
-            <a class="btn btn-outline-light" href="#identidad">Conocer nuestra institución</a>
-          </div>
-        </div>
-
-        <aside class="hero-card" aria-label="Información rápida">
-          <div class="hero-card-top">
-            <img class="hero-card-crest" src="escudo.png" alt="Escudo institucional" width="78" height="92">
-            <div>
-              <p class="hero-card-label">Tosagua - Manabí</p>
-              <p class="hero-card-title">Más de 7 décadas de historia y tradición</p>
-            </div>
-          </div>
-          <ul class="hero-card-list">
-            <li><span class="hero-card-list-icon" aria-hidden="true">1</span><span>Ingrese los datos del estudiante y representante.</span></li>
-            <li><span class="hero-card-list-icon" aria-hidden="true">2</span><span>Seleccione la entidad financiera y copie los datos oficiales.</span></li>
-            <li><span class="hero-card-list-icon" aria-hidden="true">3</span><span>Complete la transferencia en su banca y envíe el comprobante a secretaría.</span></li>
-          </ul>
-          <p class="hero-card-note">Este portal no solicita ni almacena claves, tarjetas o cuentas bancarias.</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="identity section" id="identidad" aria-labelledby="identity-title">
-      <div class="container identity-grid">
-        <div class="identity-media">
-          <div class="identity-photo">
-            <img class="identity-photo-img" src="escudo.png" alt="Escudo de la Unidad Educativa Particular Católica Pedro Schumacher">
-          </div>
-          <div class="identity-badge">
-            <span class="identity-badge-number">70+</span>
-            <span class="identity-badge-label">años de trayectoria</span>
-          </div>
-        </div>
-
-        <div class="identity-content">
-          <p class="eyebrow">Nuestra identidad</p>
-          <h2 id="identity-title" class="section-title">Una institución con fe, tradición y excelencia</h2>
-          <p class="identity-lead">
-            La <strong>Unidad Educativa Particular Católica Pedro Schumacher</strong> cuenta con más de siete décadas
-            de historia y tradición, formando generaciones de estudiantes en Tosagua con un compromiso profundo
-            hacia la familia y la comunidad.
-          </p>
-          <p class="identity-text">
-            Ofrecemos una formación integral y continua desde <strong>Educación Inicial hasta Bachillerato</strong>,
-            acompañando a nuestros estudiantes en cada etapa de su desarrollo académico y personal.
-          </p>
-
-          <div class="motto-banner">
-            <span class="motto-banner-label">Lema institucional</span>
-            <p class="motto-banner-text">«Oración, Estudio y Deporte»</p>
-          </div>
-
-          <div class="identity-features">
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              </div>
-              <div>
-                <h3 class="feature-title">Oferta educativa completa</h3>
-                <p class="feature-text">Desde <strong>Inicial hasta Bachillerato</strong>, brindando acompañamiento cercano y formación de calidad en cada nivel.</p>
-              </div>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon feature-icon--gold" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10.2a4 4 0 0 1 7-2.3 4 4 0 0 1 7 2.3C19 16.6 12 21 12 21z"/></svg>
-              </div>
-              <div>
-                <h3 class="feature-title">Formación en valores</h3>
-                <p class="feature-text">Vinculada a la <strong>Red Educativa Arquidiocesana de Portoviejo (REAP)</strong>, combina preparación académica, pastoral y actividades cívicas y culturales.</p>
-              </div>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon feature-icon--red" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v6"/><path d="M12 22v-6"/><path d="M4.93 4.93l4.24 4.24"/><path d="M14.83 14.83l4.24 4.24"/><path d="M2 12h6"/><path d="M16 12h6"/><path d="M4.93 19.07l4.24-4.24"/><path d="M14.83 9.17l4.24-4.24"/></svg>
-              </div>
-              <div>
-                <h3 class="feature-title">Identidad y vivencia</h3>
-                <p class="feature-text">Educación basada en principios cristianos con retiros espirituales, <strong>Juventud Misionera</strong>, jornadas marianas y casas abiertas culturales.</p>
-              </div>
-            </article>
-          </div>
+        <p class="hero-kicker">Portal institucional de recaudación</p>
+        <h1>Registro de orden y canales de pago</h1>
+        <p class="hero-lead">
+          Genere su folio <strong>PS-...</strong>, copie los datos bancarios de la Unidad Educativa Particular Católica
+          Pedro Schumacher y envíe el comprobante a secretaría para su validación.
+        </p>
+        <div class="hero-actions">
+          <a href="#pago" class="btn btn-primary">Ir a pagar</a>
+          <a href="#institucion" class="btn btn-secondary">Conocer nuestra institución</a>
         </div>
       </div>
     </section>
 
-    <section class="expo section section--soft" id="expoemprende" aria-labelledby="expo-title">
-      <div class="container expo-grid">
-        <div class="expo-content">
-          <p class="eyebrow">Proyecto institucional</p>
-          <h2 id="expo-title" class="section-title">EXPOEMPRENDE «Schumacher»</h2>
-          <p class="identity-lead">
-            Feria institucional de emprendimiento e innovación donde los estudiantes llevan sus ideas de negocio
-            a la práctica frente a la comunidad educativa y autoridades locales.
-          </p>
-
-          <div class="expo-points">
-            <div class="expo-point">
-              <div class="expo-point-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
-              </div>
-              <div>
-                <h3 class="expo-point-title">Dinámica</h3>
-                <p class="expo-point-text">Los alumnos diseñan, producen y exhiben productos y servicios en estands dentro del plantel.</p>
-              </div>
-            </div>
-            <div class="expo-point">
-              <div class="expo-point-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-              </div>
-              <div>
-                <h3 class="expo-point-title">Trayectoria</h3>
-                <p class="expo-point-text">Evento anual, <strong>4.ª edición en octubre de 2026</strong>, con reconocimiento de la <strong>Coordinación Zonal 4 de Educación</strong>.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="expo-highlight">
-            <span class="expo-highlight-badge">4.ª edición</span>
-            <span class="expo-highlight-text">Octubre 2026 &bull; Coordinación Zonal 4 de Educación</span>
-          </div>
-        </div>
-
-        <div class="expo-media">
-          <figure class="project-figure">
-            <img src="proyecto-1.png" alt="Proyecto EXPOEMPRENDE Schumacher - estudiantes presentando sus emprendimientos" class="project-image" loading="lazy">
-            <figcaption class="project-caption">EXPOEMPRENDE «Schumacher»: nuestros estudiantes transforman ideas en proyectos reales.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="payment section" id="pagos" aria-labelledby="payment-title">
+    <section id="institucion" class="section">
       <div class="container">
-        <div class="section-header section-header--center">
-          <p class="eyebrow">Recaudación asistida</p>
-          <h2 id="payment-title" class="section-title">Registre y realice su pago de colegiatura</h2>
-          <p class="section-lead">Complete el formulario para generar un folio de seguimiento, copiar los datos oficiales y abrir el canal financiero correspondiente.</p>
-        </div>
-
-        <div class="payment-layout">
-          <div class="payment-card">
-            <div class="payment-card-header">
-              <h3 class="payment-card-title">Formulario de registro de pago</h3>
-              <p class="payment-card-subtitle">Campos marcados con <span class="req">*</span> son obligatorios.</p>
-            </div>
-
-            <div id="formAlert" class="form-alert" role="status" aria-live="polite" aria-atomic="true"></div>
-
-            <form id="paymentForm" class="payment-form" novalidate>
-              <div class="form-block">
-                <h4 class="form-block-title"><span class="form-block-number">1</span>Datos del estudiante</h4>
-                <div class="form-grid">
-                  <div class="form-group form-group--full">
-                    <label class="form-label" for="estudiante">Nombre completo del estudiante <span class="req">*</span></label>
-                    <input class="form-input" type="text" id="estudiante" name="estudiante" placeholder="Ej.: Ana María Pérez González" autocomplete="name" required maxlength="90">
-                    <p class="field-error" id="err-estudiante" aria-live="polite"></p>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="cedulaEstudiante">Cédula / ID del estudiante <span class="req">*</span></label>
-                    <input class="form-input" type="text" id="cedulaEstudiante" name="cedulaEstudiante" placeholder="Ej.: 1312345678" inputmode="numeric" required maxlength="15">
-                    <p class="field-error" id="err-cedulaEstudiante" aria-live="polite"></p>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="nivel">Nivel educativo <span class="req">*</span></label>
-                    <select class="form-input form-select" id="nivel" name="nivel" required>
-                      <option value="" disabled selected>Seleccione un nivel</option>
-                      <optgroup label="Educación Inicial">
-                        <option value="Inicial 1">Inicial 1</option>
-                        <option value="Inicial 2">Inicial 2</option>
-                      </optgroup>
-                      <optgroup label="Educación General Básica">
-                        <option value="1ro EGB">1ro EGB</option>
-                        <option value="2do EGB">2do EGB</option>
-                        <option value="3ro EGB">3ro EGB</option>
-                        <option value="4to EGB">4to EGB</option>
-                        <option value="5to EGB">5to EGB</option>
-                        <option value="6to EGB">6to EGB</option>
-                        <option value="7mo EGB">7mo EGB</option>
-                        <option value="8vo EGB">8vo EGB</option>
-                        <option value="9no EGB">9no EGB</option>
-                        <option value="10mo EGB">10mo EGB</option>
-                      </optgroup>
-                      <optgroup label="Bachillerato">
-                        <option value="1ro Bachillerato">1ro Bachillerato</option>
-                        <option value="2do Bachillerato">2do Bachillerato</option>
-                        <option value="3ro Bachillerato">3ro Bachillerato</option>
-                      </optgroup>
-                    </select>
-                    <p class="field-error" id="err-nivel" aria-live="polite"></p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-block">
-                <h4 class="form-block-title"><span class="form-block-number">2</span>Datos del representante</h4>
-                <div class="form-grid">
-                  <div class="form-group form-group--full">
-                    <label class="form-label" for="representante">Nombre completo del representante <span class="req">*</span></label>
-                    <input class="form-input" type="text" id="representante" name="representante" placeholder="Ej.: Carlos Alberto Pérez Mora" required maxlength="90">
-                    <p class="field-error" id="err-representante" aria-live="polite"></p>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="correo">Correo electrónico <span class="req">*</span></label>
-                    <input class="form-input" type="email" id="correo" name="correo" placeholder="Ej.: familia@correo.com" autocomplete="email" required maxlength="100">
-                    <p class="field-error" id="err-correo" aria-live="polite"></p>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="telefono">Teléfono de contacto <span class="req">*</span></label>
-                    <input class="form-input" type="tel" id="telefono" name="telefono" placeholder="Ej.: 0991234567" inputmode="tel" autocomplete="tel" required maxlength="15">
-                    <p class="field-error" id="err-telefono" aria-live="polite"></p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-block">
-                <h4 class="form-block-title"><span class="form-block-number">3</span>Detalle del pago</h4>
-                <div class="form-grid">
-                  <div class="form-group">
-                    <label class="form-label" for="concepto">Concepto <span class="req">*</span></label>
-                    <select class="form-input form-select" id="concepto" name="concepto" required>
-                      <option value="" disabled selected>Seleccione un concepto</option>
-                      <option value="Matrícula">Matrícula</option>
-                      <option value="Pensión mensual">Pensión mensual</option>
-                      <option value="Matrícula y pensión">Matrícula y pensión</option>
-                      <option value="Otro">Otro</option>
-                    </select>
-                    <p class="field-error" id="err-concepto" aria-live="polite"></p>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="mes">Mes / período <span class="req">*</span></label>
-                    <select class="form-input form-select" id="mes" name="mes" required>
-                      <option value="" disabled selected>Seleccione un período</option>
-                      <option value="Matrícula">Matrícula (sin mes)</option>
-                      <option value="Enero">Enero</option>
-                      <option value="Febrero">Febrero</option>
-                      <option value="Marzo">Marzo</option>
-                      <option value="Abril">Abril</option>
-                      <option value="Mayo">Mayo</option>
-                      <option value="Junio">Junio</option>
-                      <option value="Julio">Julio</option>
-                      <option value="Agosto">Agosto</option>
-                      <option value="Septiembre">Septiembre</option>
-                      <option value="Octubre">Octubre</option>
-                      <option value="Noviembre">Noviembre</option>
-                      <option value="Diciembre">Diciembre</option>
-                    </select>
-                    <p class="field-error" id="err-mes" aria-live="polite"></p>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="monto">Monto a pagar (USD) <span class="req">*</span></label>
-                    <div class="input-affix-wrap">
-                      <span class="input-affix" aria-hidden="true">$</span>
-                      <input class="form-input form-input--affixed" type="number" id="monto" name="monto" placeholder="0.00" min="1" step="0.01" required inputmode="decimal">
-                    </div>
-                    <p class="field-hint">Ingrese el valor exacto indicado por secretaría.</p>
-                    <p class="field-error" id="err-monto" aria-live="polite"></p>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="referencia">Referencia / observación (opcional)</label>
-                    <input class="form-input" type="text" id="referencia" name="referencia" placeholder="Ej.: Pensión mayo, 2do EGB" maxlength="120">
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-block">
-                <h4 class="form-block-title"><span class="form-block-number">4</span>Seleccione su método de pago (Ecuador)</h4>
-                <p class="form-block-desc">Elija la entidad financiera. Si el enlace oficial está habilitado, se abrirá en una pestaña nueva; de lo contrario, use los datos bancarios para transferir y enviar su comprobante.</p>
-
-                <div class="payment-methods" role="radiogroup" aria-label="Método de pago">
-                  <label class="method-card">
-                    <input type="radio" name="metodoPago" value="pichincha" class="method-radio" checked>
-                    <span class="method-card-body">
-                      <span class="method-logo-wrap">
-                        <img src="banco-pichincha.png" alt="Banco Pichincha" class="method-logo" loading="lazy">
-                      </span>
-                      <span class="method-name">Banco Pichincha</span>
-                      <span class="method-desc">Transferencia o pago por banca web / app.</span>
-                    </span>
-                  </label>
-
-                  <label class="method-card">
-                    <input type="radio" name="metodoPago" value="guayaquil" class="method-radio">
-                    <span class="method-card-body">
-                      <span class="method-logo-wrap">
-                        <img src="banco-guayaquil.png" alt="Banco Guayaquil" class="method-logo" loading="lazy">
-                      </span>
-                      <span class="method-name">Banco Guayaquil</span>
-                      <span class="method-desc">Transferencia o pago por banca web / app.</span>
-                    </span>
-                  </label>
-
-                  <label class="method-card">
-                    <input type="radio" name="metodoPago" value="banecuador" class="method-radio">
-                    <span class="method-card-body">
-                      <span class="method-logo-wrap">
-                        <img src="banecuador.png" alt="BanEcuador B.P." class="method-logo" loading="lazy">
-                      </span>
-                      <span class="method-name">BanEcuador B.P.</span>
-                      <span class="method-desc">Transferencia o depósito en ventanilla/canal digital.</span>
-                    </span>
-                  </label>
-
-                  <label class="method-card">
-                    <input type="radio" name="metodoPago" value="jeep" class="method-radio">
-                    <span class="method-card-body">
-                      <span class="method-logo-wrap">
-                        <img src="cooperativa-jeep.png" alt="Cooperativa Jeep" class="method-logo" loading="lazy">
-                      </span>
-                      <span class="method-name">Cooperativa Jeep</span>
-                      <span class="method-desc">Transferencia o pago por canal de la cooperativa.</span>
-                    </span>
-                  </label>
-                </div>
-                <p class="field-error" id="err-metodoPago" aria-live="polite"></p>
-
-                <div class="bank-panel" id="bankPanel">
-                  <div class="bank-panel-header">
-                    <span class="bank-panel-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7"/><path d="M4 10h16v9H4z"/><path d="M9 14h6"/></svg>
-                    </span>
-                    <div>
-                      <p class="bank-panel-title">Datos para el pago: <span id="bankPanelName">Banco Pichincha</span></p>
-                      <p class="bank-panel-sub">Copie los datos oficiales para realizar la transferencia y conserve su comprobante.</p>
-                    </div>
-                  </div>
-                  <div class="bank-details">
-                    <div class="bank-detail">
-                      <span class="bank-detail-label">Beneficiario:</span>
-                      <span class="bank-detail-row"><span class="bank-detail-value" id="bankBeneficiario">Unidad Educativa Particular Católica Pedro Schumacher</span><button type="button" class="copy-btn" data-copy-target="bankBeneficiario">Copiar</button></span>
-                    </div>
-                    <div class="bank-detail">
-                      <span class="bank-detail-label">RUC:</span>
-                      <span class="bank-detail-row"><span class="bank-detail-value" id="bankRuc">Confirmar en secretaría</span><button type="button" class="copy-btn" data-copy-target="bankRuc">Copiar</button></span>
-                    </div>
-                    <div class="bank-detail">
-                      <span class="bank-detail-label">Tipo de cuenta:</span>
-                      <span class="bank-detail-value" id="bankTipo">Confirmar en secretaría</span>
-                    </div>
-                    <div class="bank-detail">
-                      <span class="bank-detail-label">N° de cuenta:</span>
-                      <span class="bank-detail-row"><span class="bank-detail-value" id="bankCuenta">Solicitar en secretaría</span><button type="button" class="copy-btn" data-copy-target="bankCuenta">Copiar</button></span>
-                    </div>
-                    <div class="bank-detail">
-                      <span class="bank-detail-label">Correo para comprobante:</span>
-                      <span class="bank-detail-row"><span class="bank-detail-value" id="bankCorreo">secretaria@pedroschumacher.edu.ec</span><button type="button" class="copy-btn" data-copy-target="bankCorreo">Copiar</button></span>
-                    </div>
-                  </div>
-                  <p class="bank-panel-note">La conciliación del pago es verificada por secretaría con su comprobante y folio de registro.</p>
-                </div>
-              </div>
-
-              <div class="form-block form-block--last">
-                <label class="checkbox-label">
-                  <input type="checkbox" id="acepto" name="acepto" required>
-                  <span class="checkbox-custom" aria-hidden="true"></span>
-                  <span class="checkbox-text">Confirmo que los datos ingresados son correctos y autorizo el registro administrativo de esta orden de pago. <span class="req">*</span></span>
-                </label>
-                <p class="field-error" id="err-acepto" aria-live="polite"></p>
-              </div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
-                  <span class="btn-submit-text" id="submitBtnText">Generar orden y ver datos</span>
-                  <span class="btn-submit-arrow" aria-hidden="true">&rarr;</span>
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <aside class="payment-side" aria-label="Resumen y ayuda">
-            <div class="side-card side-card--summary">
-              <h3 class="side-card-title">Resumen</h3>
-              <div class="summary-rows">
-                <div class="summary-row"><span class="summary-label">Folio</span><span class="summary-value" id="sum-folio">—</span></div>
-                <div class="summary-row"><span class="summary-label">Estudiante</span><span class="summary-value" id="sum-estudiante">—</span></div>
-                <div class="summary-row"><span class="summary-label">Nivel</span><span class="summary-value" id="sum-nivel">—</span></div>
-                <div class="summary-row"><span class="summary-label">Concepto</span><span class="summary-value" id="sum-concepto">—</span></div>
-                <div class="summary-row"><span class="summary-label">Período</span><span class="summary-value" id="sum-mes">—</span></div>
-                <div class="summary-row"><span class="summary-label">Método</span><span class="summary-value" id="sum-metodo">Banco Pichincha</span></div>
-                <div class="summary-row summary-row--total"><span class="summary-label">Total</span><span class="summary-value" id="sum-monto">$0.00</span></div>
-              </div>
-            </div>
-
-            <div class="side-card side-card--accent">
-              <h3 class="side-card-title">¿Necesita ayuda?</h3>
-              <p class="side-card-text">Comuníquese con secretaría para confirmar montos o cuentas oficiales.</p>
-              <div class="contact-lines">
-                <p class="contact-line"><span class="contact-label">Teléfono:</span> <a class="contact-link" href="tel:+59352330149">(05) 233-0149</a></p>
-                <p class="contact-line"><span class="contact-label">Correo:</span> secretaria@pedroschumacher.edu.ec</p>
-                <p class="contact-line"><span class="contact-label">Horario:</span> Lun - Vie, 07:30 a 15:30</p>
-              </div>
-            </div>
-          </aside>
-        </div>
+        <p class="section-kicker">Tosagua · Manabí · REAP</p>
+        <h2>Más de 7 décadas de historia y tradición</h2>
+        <p>
+          La U.E.P.C. Pedro Schumacher acompaña la formación académica y pastoral de sus estudiantes.
+          Este portal opera bajo un modelo de recaudación asistida: el folio no acredita el pago por sí solo
+          hasta que secretaría verifica la transferencia y el comprobante.
+        </p>
       </div>
     </section>
 
-    <section class="location section section--soft" id="ubicacion" aria-labelledby="location-title">
-      <div class="container location-grid">
-        <div class="location-content">
-          <p class="eyebrow">Nuestra ubicación</p>
-          <h2 id="location-title" class="section-title">Visítenos en Tosagua</h2>
-          <p class="identity-lead">Encuéntrenos fácilmente y con gusto lo atenderemos en secretaría.</p>
-          <div class="location-details">
-            <div class="location-detail-item">
-              <span class="location-detail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
-              </span>
-              <div>
-                <p class="location-detail-label">Dirección de la institución</p>
-                <p class="location-detail-value">Unidad Educativa Particular Católica Pedro Schumacher<br>Tosagua, Manabí, Ecuador</p>
-              </div>
+    <section id="proceso" class="section section-alt">
+      <div class="container">
+        <h2>Cómo completar el pago</h2>
+        <ol class="steps-list">
+          <li>Complete los datos del estudiante, representante, concepto y monto.</li>
+          <li>Seleccione la entidad financiera y genere su folio institucional.</li>
+          <li>Copie los datos del panel bancario, realice la transferencia en su banca y envíe el comprobante a secretaría.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pago" class="section">
+      <div class="container payment-grid">
+        <form id="paymentForm" class="payment-form" novalidate>
+          <h2>Datos de la orden</h2>
+
+          <div id="formAlert" class="form-alert" role="alert" aria-live="polite"></div>
+
+          <div class="field-group">
+            <label for="estudiante">Nombre completo del estudiante</label>
+            <input id="estudiante" name="estudiante" type="text" autocomplete="name" required />
+            <small id="err-estudiante" class="field-error"></small>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="cedulaEstudiante">Cédula o ID del estudiante</label>
+              <input id="cedulaEstudiante" name="cedulaEstudiante" type="text" inputmode="numeric" required />
+              <small id="err-cedulaEstudiante" class="field-error"></small>
             </div>
-            <div class="location-detail-item">
-              <span class="location-detail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 11.8 19.8 19.8 0 0 1 1.11 3.14 2 2 0 0 1 3.09 1h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 9a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9z"/></svg>
-              </span>
-              <div>
-                <p class="location-detail-label">Teléfono</p>
-                <p class="location-detail-value"><a class="contact-link" href="tel:+59352330149">(05) 233-0149</a></p>
-              </div>
+
+            <div class="field-group">
+              <label for="nivel">Nivel educativo</label>
+              <select id="nivel" name="nivel" required>
+                <option value="">Seleccione…</option>
+                <option value="Inicial">Inicial</option>
+                <option value="Educación General Básica">Educación General Básica</option>
+                <option value="Bachillerato">Bachillerato</option>
+              </select>
+              <small id="err-nivel" class="field-error"></small>
             </div>
           </div>
 
-          <a class="map-link-badge" href="https://maps.app.goo.gl/ErNL79TmcojRoerb8" target="_blank" rel="noopener noreferrer" aria-label="Ver ubicación en Google Maps">
-            <img src="ver-en-google.png" alt="Ver en Google Maps" class="map-badge-img">
-          </a>
+          <div class="field-group">
+            <label for="representante">Nombre completo del representante</label>
+            <input id="representante" name="representante" type="text" autocomplete="name" required />
+            <small id="err-representante" class="field-error"></small>
+          </div>
 
-          <div class="location-actions">
-            <a class="btn btn-primary btn-map" href="https://maps.app.goo.gl/ErNL79TmcojRoerb8" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
-              <span>Ubicación de Pedro Schumacher</span>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" required />
+              <small id="err-correo" class="field-error"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="telefono">Teléfono de contacto</label>
+              <input id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel" required />
+              <small id="err-telefono" class="field-error"></small>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="concepto">Concepto</label>
+              <select id="concepto" name="concepto" required>
+                <option value="">Seleccione…</option>
+                <option value="Pensión">Pensión</option>
+                <option value="Matrícula">Matrícula</option>
+                <option value="Derecho de grado / certificado">Derecho de grado / certificado</option>
+                <option value="Otro rubro autorizado">Otro rubro autorizado</option>
+              </select>
+              <small id="err-concepto" class="field-error"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="mes">Mes o período</label>
+              <select id="mes" name="mes" required>
+                <option value="">Seleccione…</option>
+                <option value="Enero">Enero</option>
+                <option value="Febrero">Febrero</option>
+                <option value="Marzo">Marzo</option>
+                <option value="Abril">Abril</option>
+                <option value="Mayo">Mayo</option>
+                <option value="Junio">Junio</option>
+                <option value="Julio">Julio</option>
+                <option value="Agosto">Agosto</option>
+                <option value="Septiembre">Septiembre</option>
+                <option value="Octubre">Octubre</option>
+                <option value="Noviembre">Noviembre</option>
+                <option value="Diciembre">Diciembre</option>
+                <option value="Período lectivo">Período lectivo</option>
+              </select>
+              <small id="err-mes" class="field-error"></small>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="monto">Monto (USD)</label>
+              <input id="monto" name="monto" type="number" step="0.01" min="1" max="10000" placeholder="0.00" required />
+              <small id="err-monto" class="field-error"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="referencia">Referencia opcional</label>
+              <input id="referencia" name="referencia" type="text" placeholder="Ej. paralelo A" />
+            </div>
+          </div>
+
+          <fieldset class="field-group">
+            <legend>Entidad financiera</legend>
+            <div class="bank-options">
+              <label class="bank-option">
+                <input type="radio" name="metodoPago" value="pichincha" checked />
+                <span>Banco Pichincha</span>
+              </label>
+              <label class="bank-option">
+                <input type="radio" name="metodoPago" value="guayaquil" />
+                <span>Banco Guayaquil</span>
+              </label>
+              <label class="bank-option">
+                <input type="radio" name="metodoPago" value="banecuador" />
+                <span>BanEcuador B.P.</span>
+              </label>
+              <label class="bank-option">
+                <input type="radio" name="metodoPago" value="jeep" />
+                <span>Cooperativa Jeep</span>
+              </label>
+            </div>
+            <small id="err-metodoPago" class="field-error"></small>
+          </fieldset>
+
+          <div class="field-group checkbox-group">
+            <label>
+              <input id="acepto" name="acepto" type="checkbox" required />
+              <span>Confirmo que los datos ingresados son correctos y que enviaré el comprobante a secretaría.</span>
+            </label>
+            <small id="err-acepto" class="field-error"></small>
+          </div>
+
+          <button id="submitBtn" type="submit" class="btn btn-primary btn-full">
+            <span id="submitBtnText">Generar folio y ver datos</span>
+          </button>
+        </form>
+
+        <aside class="payment-sidebar">
+          <div class="summary-card">
+            <h3>Resumen de orden</h3>
+            <dl class="summary-list">
+              <div><dt>Folio</dt><dd id="sum-folio">—</dd></div>
+              <div><dt>Estudiante</dt><dd id="sum-estudiante">—</dd></div>
+              <div><dt>Nivel</dt><dd id="sum-nivel">—</dd></div>
+              <div><dt>Concepto</dt><dd id="sum-concepto">—</dd></div>
+              <div><dt>Mes</dt><dd id="sum-mes">—</dd></div>
+              <div><dt>Entidad</dt><dd id="sum-metodo">—</dd></div>
+              <div><dt>Monto</dt><dd id="sum-monto">$0.00</dd></div>
+            </dl>
+          </div>
+
+          <div id="bankPanel" class="bank-panel">
+            <h3 id="bankPanelName">Banco Pichincha</h3>
+            <dl class="bank-details">
+              <div>
+                <dt>Beneficiario</dt>
+                <dd id="bankBeneficiario">Unidad Educativa Particular Católica Pedro Schumacher</dd>
+                <button type="button" class="copy-btn" data-copy-target="bankBeneficiario">Copiar</button>
+              </div>
+              <div>
+                <dt>RUC</dt>
+                <dd id="bankRuc">Confirmar en secretaría</dd>
+                <button type="button" class="copy-btn" data-copy-target="bankRuc">Copiar</button>
+              </div>
+              <div>
+                <dt>Tipo de cuenta</dt>
+                <dd id="bankTipo">Confirmar en secretaría</dd>
+                <button type="button" class="copy-btn" data-copy-target="bankTipo">Copiar</button>
+              </div>
+              <div>
+                <dt>Cuenta</dt>
+                <dd id="bankCuenta">Solicitar en secretaría</dd>
+                <button type="button" class="copy-btn" data-copy-target="bankCuenta">Copiar</button>
+              </div>
+              <div>
+                <dt>Correo comprobantes</dt>
+                <dd id="bankCorreo">secretaria@pedroschumacher.edu.ec</dd>
+                <button type="button" class="copy-btn" data-copy-target="bankCorreo">Copiar</button>
+              </div>
+            </dl>
+
+            <a
+              id="bankOpenLink"
+              class="btn btn-secondary btn-full"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir portal bancario
             </a>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="footer-brand-mark">
-          <img src="escudo.png" alt="Escudo U.E.P.C. Pedro Schumacher" class="footer-logo" width="64" height="76" loading="lazy">
-          <div>
-            <p class="footer-name">Unidad Educativa Particular Católica Pedro Schumacher</p>
-            <p class="footer-tagline">Más de siete décadas formando con fe, ciencia y compromiso.</p>
-            <p class="footer-motto">«Oración, Estudio y Deporte»</p>
-          </div>
-        </div>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <p class="footer-col-title">Institución</p>
-          <ul class="footer-links">
-            <li><a href="#identidad">Nuestra identidad</a></li>
-            <li><a href="#expoemprende">EXPOEMPRENDE</a></li>
-            <li><a href="#pagos">Pago de colegiaturas</a></li>
-            <li><a href="#ubicacion">Ubicación</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-col-title">Contacto</p>
-          <ul class="footer-links footer-links--plain">
-            <li><a href="tel:+59352330149">(05) 233-0149</a></li>
-            <li>secretaria@pedroschumacher.edu.ec</li>
-            <li><a href="https://maps.app.goo.gl/ErNL79TmcojRoerb8" target="_blank" rel="noopener noreferrer">Tosagua, Manabí (ver mapa)</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p>&copy; 2026 Unidad Educativa Particular Católica Pedro Schumacher. Todos los derechos reservados.</p>
-        <p class="footer-bottom-note">Use únicamente canales institucionales confirmados.</p>
-      </div>
+    <div class="container">
+      <p>Unidad Educativa Particular Católica Pedro Schumacher · Tosagua, Manabí, Ecuador</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

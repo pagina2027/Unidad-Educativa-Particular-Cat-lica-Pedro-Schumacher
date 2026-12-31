@@ -929,3 +929,25 @@ input, select, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+.bank-detail-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.copy-btn {
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--navy-800);
+  background: var(--white);
+  border: 1px solid #bfd0e2;
+  border-radius: 4px;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.copy-btn:hover {
+  background: #eef4fa;
+  border-color: var(--navy-700);
+}

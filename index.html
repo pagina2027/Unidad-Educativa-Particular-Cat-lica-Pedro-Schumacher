@@ -13,13 +13,13 @@
     <div class="topbar">
       <div class="container topbar-inner">
         <span>Portal de recaudación asistida · Unidad Educativa Particular Católica Pedro Schumacher</span>
-        <span>Secretaría: (05) 233-0149 · secretaria@pedroschumacher.edu.ec</span>
+        <span id="topbarContact">Canales oficiales por confirmar</span>
       </div>
     </div>
 
     <div class="container header-inner">
       <a class="brand" href="#inicio">
-        <img src="escudo.png" alt="Escudo U.E.P.C. Pedro Schumacher" class="brand-logo" />
+        <img src="escudo.png" alt="Escudo U.E.P.C. Pedro Schumacher" class="brand-logo" onerror="this.style.display='none'" />
         <span class="brand-text">
           <span class="brand-kicker">Unidad Educativa Particular Católica</span>
           <strong class="brand-name">Pedro Schumacher</strong>
@@ -54,7 +54,7 @@
         <h1>Registro de orden y canales de pago</h1>
         <p class="hero-lead">
           Genere su folio <strong>PS-...</strong>, copie los datos bancarios de la Unidad Educativa Particular Católica
-          Pedro Schumacher y envíe el comprobante a secretaría para su validación.
+          Pedro Schumacher y remita el comprobante por el canal oficial asignado para su validación.
         </p>
         <div class="hero-actions">
           <a href="#pago" class="btn btn-primary">Ir a pagar</a>
@@ -70,7 +70,7 @@
         <p>
           La U.E.P.C. Pedro Schumacher acompaña la formación académica y pastoral de sus estudiantes.
           Este portal opera bajo un modelo de recaudación asistida: el folio no acredita el pago por sí solo
-          hasta que secretaría verifica la transferencia y el comprobante.
+          hasta que se verifique la transferencia y el comprobante.
         </p>
       </div>
     </section>
@@ -81,7 +81,7 @@
         <ol class="steps-list">
           <li>Complete los datos del estudiante, representante, concepto y monto.</li>
           <li>Seleccione la entidad financiera y genere su folio institucional.</li>
-          <li>Copie los datos del panel bancario, realice la transferencia en su banca y envíe el comprobante a secretaría.</li>
+          <li>Copie los datos del panel bancario, realice la transferencia en su banca y remita el comprobante.</li>
         </ol>
       </div>
     </section>
@@ -212,7 +212,7 @@
           <div class="field-group checkbox-group">
             <label>
               <input id="acepto" name="acepto" type="checkbox" required />
-              <span>Confirmo que los datos ingresados son correctos y que enviaré el comprobante a secretaría.</span>
+              <span>Confirmo que los datos ingresados son correctos y que remitiré el comprobante por el canal oficial.</span>
             </label>
             <small id="err-acepto" class="field-error"></small>
           </div>
@@ -260,8 +260,8 @@
                 <button type="button" class="copy-btn" data-copy-target="bankCuenta">Copiar</button>
               </div>
               <div>
-                <dt>Correo comprobantes</dt>
-                <dd id="bankCorreo">secretaria@pedroschumacher.edu.ec</dd>
+                <dt>Canal comprobantes</dt>
+                <dd id="bankCorreo">Pendiente de contrato</dd>
                 <button type="button" class="copy-btn" data-copy-target="bankCorreo">Copiar</button>
               </div>
             </dl>

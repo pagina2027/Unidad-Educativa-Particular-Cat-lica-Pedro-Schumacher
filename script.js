@@ -369,3 +369,42 @@ if (form) {
 // Init
 updateSummary();
 updateBankUI();
+
+// --- Acordeones informativos (Conoce la UEPS) ---
+document.querySelectorAll('.accordion-button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    const item = btn.closest('.accordion-item');
+    if (!item) return;
+    const isOpen = item.getAttribute('data-open') === 'true';
+    item.setAttribute('data-open', String(!isOpen));
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  });
+});
+
+// --- Copiar número de teléfono en la sección de ubicación ---
+const copyPhoneBtn = $('copyPhoneBtn');
+if (copyPhoneBtn) {
+  copyPhoneBtn.addEventListener('click', function () {
+    const phone = '(05) 233-0149';
+    const original = copyPhoneBtn.innerHTML;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phone).then(function () {
+        copyPhoneBtn.innerHTML = '¡Copiado!';
+        setTimeout(function () { copyPhoneBtn.innerHTML = original; }, 2000);
+      }).catch(function () { copyPhoneBtn.innerHTML = 'No se pudo copiar'; });
+    } else {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = phone;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        copyPhoneBtn.innerHTML = '¡Copiado!';
+        setTimeout(function () { copyPhoneBtn.innerHTML = original; }, 2000);
+      } catch (e) {
+        copyPhoneBtn.innerHTML = 'No se pudo copiar';
+      }
+    }
+  });
+}

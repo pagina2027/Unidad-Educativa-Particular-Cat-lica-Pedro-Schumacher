@@ -1,11 +1,11 @@
 const PAYMENT_ENDPOINT = ''; // Opcional: URL HTTPS de Google Apps Script o backend
 
-// Solo enlaces HTTPS oficiales habilitados por la institución o pasarela.
+// Atajos HTTPS a banca web oficial (verificar vigencia antes de publicar)
 const PAYMENT_LINKS = {
-  pichincha: '',
-  guayaquil: '',
-  banecuador: '',
-  jeep: ''
+  pichincha: 'https://bancaenlinea.pichincha.com/',
+  guayaquil: 'https://www.bancoguayaquil.com/',
+  banecuador: 'https://www.banecuador.fin.ec/',
+  jeep: 'https://www.coopjeep.fin.ec/'
 };
 
 const BANK_INFO = {
@@ -339,3 +339,4 @@ if (form) {
 
 updateSummary();
 updateBankUI();
+```[cite: 3]

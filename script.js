@@ -211,8 +211,8 @@ function validateForm() {
   else if (data.estudiante.length < 5) { setFieldError('estudiante', 'El nombre es demasiado corto.'); isValid = false; }
   else if (!isValidName(data.estudiante)) { setFieldError('estudiante', 'El nombre solo debe contener letras y espacios.'); isValid = false; }
 
-  if (!data.cedulaEstudiante) { setFieldError('cedulaEstudiante', 'Ingrese la cedula o ID del estudiante.'); isValid = false; }
-  else if (!isValidNumeric(data.cedulaEstudiante, 6, 15)) { setFieldError('cedulaEstudiante', 'Ingrese un numero valido (6 a 15 digitos).'); isValid = false; }
+  if (!data.cedulaEstudiante) { setFieldError('cedulaEstudiante', 'Ingrese la cédula o ID del estudiante.'); isValid = false; }
+  else if (!isValidNumeric(data.cedulaEstudiante, 6, 15)) { setFieldError('cedulaEstudiante', 'Ingrese un número válido (6 a 15 dígitos).'); isValid = false; }
 
   if (!data.nivel) { setFieldError('nivel', 'Seleccione el nivel educativo.'); isValid = false; }
 
@@ -220,21 +220,21 @@ function validateForm() {
   else if (data.representante.length < 5) { setFieldError('representante', 'El nombre es demasiado corto.'); isValid = false; }
   else if (!isValidName(data.representante)) { setFieldError('representante', 'El nombre solo debe contener letras y espacios.'); isValid = false; }
 
-  if (!data.correo) { setFieldError('correo', 'Ingrese un correo electronico.'); isValid = false; }
-  else if (!isValidEmail(data.correo)) { setFieldError('correo', 'Ingrese un correo valido (ej.: nombre@dominio.com).'); isValid = false; }
+  if (!data.correo) { setFieldError('correo', 'Ingrese un correo electrónico.'); isValid = false; }
+  else if (!isValidEmail(data.correo)) { setFieldError('correo', 'Ingrese un correo válido (ej.: nombre@dominio.com).'); isValid = false; }
 
-  if (!data.telefono) { setFieldError('telefono', 'Ingrese un telefono de contacto.'); isValid = false; }
-  else if (!isValidNumeric(data.telefono, 7, 15)) { setFieldError('telefono', 'Ingrese un telefono valido (7 a 15 digitos).'); isValid = false; }
+  if (!data.telefono) { setFieldError('telefono', 'Ingrese un teléfono de contacto.'); isValid = false; }
+  else if (!isValidNumeric(data.telefono, 7, 15)) { setFieldError('telefono', 'Ingrese un teléfono válido (7 a 15 dígitos).'); isValid = false; }
 
   if (!data.concepto) { setFieldError('concepto', 'Seleccione un concepto de pago.'); isValid = false; }
-  if (!data.mes) { setFieldError('mes', 'Seleccione el mes o periodo.'); isValid = false; }
+  if (!data.mes) { setFieldError('mes', 'Seleccione el mes o período.'); isValid = false; }
 
   const montoNum = Number(data.monto);
   if (!data.monto) { setFieldError('monto', 'Ingrese el monto a pagar.'); isValid = false; }
-  else if (!Number.isFinite(montoNum) || montoNum <= 0) { setFieldError('monto', 'Ingrese un monto valido mayor a 0.'); isValid = false; }
+  else if (!Number.isFinite(montoNum) || montoNum <= 0) { setFieldError('monto', 'Ingrese un monto válido mayor a 0.'); isValid = false; }
   else if (montoNum > 10000) { setFieldError('monto', 'El monto parece demasiado alto. Verifique el valor.'); isValid = false; }
 
-  if (!data.metodoPago) { setFieldError('metodoPago', 'Seleccione un metodo de pago.'); isValid = false; }
+  if (!data.metodoPago) { setFieldError('metodoPago', 'Seleccione un método de pago.'); isValid = false; }
   if (!data.acepto) { setFieldError('acepto', 'Debe confirmar que los datos son correctos para continuar.'); isValid = false; }
 
   return { isValid: isValid, data: data };
@@ -310,17 +310,17 @@ async function handleSubmit(event) {
     await registrarSolicitud(data);
 
     if (hasLink) {
-      showAlert('Solicitud registrada. Redirigiendo al canal oficial de ' + bank.nombre + '...', 'loading');
+      showAlert('Abriendo el canal oficial de ' + bank.nombre + '...', 'loading');
       setTimeout(function () {
         window.open(link, '_blank', 'noopener,noreferrer');
         setLoading(false);
-        showAlert('Se abrio el canal de pago de ' + bank.nombre + ' en una nueva pestana. Complete el pago y conserve su comprobante.', 'success');
+        showAlert('Se abrió el canal de pago de ' + bank.nombre + ' en una nueva pestaña. Complete el pago y conserve su comprobante.', 'success');
       }, 500);
       return;
     }
 
     // Sin link configurado: mostrar instrucciones claras
-    showAlert('Solicitud registrada. Para completar el pago en ' + bank.nombre + ', realice la transferencia con los datos mostrados y envie el comprobante a secretaria al correo ' + bank.correo + ' o presentelo en ventanilla. (El enlace directo oficial se configurara en el sistema cuando la institucion lo proporcione).', 'success');
+    showAlert('Para completar el pago en ' + bank.nombre + ', confirme los datos bancarios con secretaría, realice la transferencia o depósito y envíe el comprobante a ' + bank.correo + ' o preséntelo en ventanilla.', 'success');
     $('bankPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch (error) {
     console.error('Error al procesar el pago:', error);

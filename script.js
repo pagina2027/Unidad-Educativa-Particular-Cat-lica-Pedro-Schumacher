@@ -5,10 +5,11 @@
 
   // Atajos HTTPS a banca web oficial (verificar vigencia antes de publicar)
   const PAYMENT_LINKS = {
-    pichincha: 'https://bancaenlinea.pichincha.com/',
-    guayaquil: 'https://www.bancoguayaquil.com/',
-    banecuador: 'https://www.banecuador.fin.ec/',
-    jeep: 'https://www.coopjeep.fin.ec/'
+  pichincha: 'https://www.pichincha.com/',
+  guayaquil: 'https://www.bancoguayaquil.com/',
+  banecuador: 'https://www.banecuador.fin.ec/',
+  jeep: 'https://www.coopjeep.fin.ec/'
+};
   };
 
   const BANK_INFO = {

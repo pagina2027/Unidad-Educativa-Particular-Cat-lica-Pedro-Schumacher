@@ -1,371 +1,324 @@
 /**
  * ============================================
- * U.E.P.C. PEDRO SCHUMACHER
- * Portal de pago de colegiaturas - script.js
+ * UNIDAD EDUCATIVA NUEVOS HORIZONTES
+ * Lógica del formulario de registro
  * ============================================
  *
- * CONFIGURACION (IMPORTANTE):
- * 1) PAYMENT_LINKS: pega aqui los enlaces OFICIALES de pago/recaudacion de cada institucion.
- *    - Deben ser URLs HTTPS (por seguridad).
- *    - Si lo dejas como "PEGA_AQUI_...", el boton mostrara los datos bancarios para transferencia.
- *
- * 2) BANK_INFO: completa los datos reales (cuenta, RUC, tipo) confirmados por secretaria.
- *
- * 3) PAYMENT_ENDPOINT (opcional): URL HTTPS de Google Apps Script / backend propio para registrar la solicitud.
- *    - Usa solo un endpoint de la institucion y controla el acceso a los datos.
+ * IMPORTANTE (GitHub Pages):
+ * Pega aquí la URL de tu Web App de Google Apps Script.
+ * Ejemplo: const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
  */
+const SCRIPT_URL = 'PEGA_AQUI_TU_URL';
 
-const PAYMENT_ENDPOINT = 'PEGA_AQUI_TU_URL'; // Opcional: para registrar solicitudes
+// --- Referencias al DOM ---
+const form = document.getElementById('registrationForm');
+const submitBtn = document.getElementById('submitBtn');
+const btnText = submitBtn.querySelector('.btn-submit-text');
+const formAlert = document.getElementById('formAlert');
 
-const PAYMENT_LINKS = {
-  pichincha: 'PEGA_AQUI_LINK_PICHINCHA',   // Ej.: link oficial de recaudacion / boton de pagos
-  guayaquil: 'PEGA_AQUI_LINK_GUAYAQUIL',
-  banecuador: 'PEGA_AQUI_LINK_BANECUADOR',
-  jeep: 'PEGA_AQUI_LINK_JEEP'
+// Campos del formulario
+const fields = {
+  nombres: document.getElementById('nombres'),
+  cedula: document.getElementById('cedula'),
+  correo: document.getElementById('correo'),
+  telefono: document.getElementById('telefono'),
+  curso: document.getElementById('curso'),
+  representante: document.getElementById('representante')
 };
 
-const BANK_INFO = {
-  pichincha: {
-    nombre: 'Banco Pichincha',
-    beneficiario: 'Unidad Educativa Particular Catolica Pedro Schumacher',
-    ruc: 'Por confirmar en secretaria',
-    tipo: 'Por confirmar en secretaria',
-    cuenta: 'Solicitar en secretaria',
-    correo: 'secretaria@pedroschumacher.edu.ec'
-  },
-  guayaquil: {
-    nombre: 'Banco Guayaquil',
-    beneficiario: 'Unidad Educativa Particular Catolica Pedro Schumacher',
-    ruc: 'Por confirmar en secretaria',
-    tipo: 'Por confirmar en secretaria',
-    cuenta: 'Solicitar en secretaria',
-    correo: 'secretaria@pedroschumacher.edu.ec'
-  },
-  banecuador: {
-    nombre: 'BanEcuador B.P.',
-    beneficiario: 'Unidad Educativa Particular Catolica Pedro Schumacher',
-    ruc: 'Por confirmar en secretaria',
-    tipo: 'Por confirmar en secretaria',
-    cuenta: 'Solicitar en secretaria',
-    correo: 'secretaria@pedroschumacher.edu.ec'
-  },
-  jeep: {
-    nombre: 'Cooperativa Jeep',
-    beneficiario: 'Unidad Educativa Particular Catolica Pedro Schumacher',
-    ruc: 'Por confirmar en secretaria',
-    tipo: 'Por confirmar en secretaria',
-    cuenta: 'Solicitar en secretaria',
-    correo: 'secretaria@pedroschumacher.edu.ec'
-  }
-};
-
-// --- Utilidades ---
-function $(id) { return document.getElementById(id); }
-function normalizeText(value) { return String(value || '').trim().replace(/\s+/g, ' '); }
-function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
-function isValidNumeric(value, min, max) { return /^\d+$/.test(value) && value.length >= min && value.length <= max; }
-function isValidName(value) { return /^[A-Za-z\u00C1\u00C9\u00CD\u00D3\u00DA\u00DC\u00D1\u00E1\u00E9\u00ED\u00F3\u00FA\u00FC\u00F1' .-]+$/.test(value); }
-function formatMoney(value) {
-  const num = Number(value);
-  if (!Number.isFinite(num) || num <= 0) return '$0.00';
-  return '$' + num.toFixed(2);
-}
-function getSelectedMethod() {
-  const checked = document.querySelector('input[name="metodoPago"]:checked');
-  return checked ? checked.value : '';
-}
-function isPlaceholderUrl(url) {
-  return !url || /PEGA_AQUI/i.test(String(url));
-}
-function isSafeHttpsUrl(url) {
-  if (isPlaceholderUrl(url)) return false;
-  try {
-    const parsed = new URL(String(url).trim());
-    return parsed.protocol === 'https:';
-  } catch (e) {
-    return false;
-  }
-}
-function escapeText(value) {
-  return String(value || '');
-}
-
-// --- DOM ---
-const menuToggle = $('menuToggle');
-const mainNav = $('mainNav');
-const form = $('paymentForm');
-const submitBtn = $('submitBtn');
-const btnText = $('submitBtnText');
-const formAlert = $('formAlert');
-
-const fieldIds = ['estudiante', 'cedulaEstudiante', 'nivel', 'representante', 'correo', 'telefono', 'concepto', 'mes', 'monto', 'acepto'];
-
-// --- Menu movil ---
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener('click', function () {
-    const isOpen = mainNav.classList.toggle('is-open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menu' : 'Abrir menu');
-  });
-  mainNav.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      mainNav.classList.remove('is-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Abrir menu');
-    });
-  });
-}
-
-// --- Alertas ---
+/**
+ * Muestra un mensaje de estado general (éxito, error o carga).
+ * @param {string} message - Texto a mostrar.
+ * @param {'success'|'error'|'loading'} type - Tipo de alerta.
+ */
 function showAlert(message, type) {
-  if (!formAlert) return;
   formAlert.textContent = message;
   formAlert.className = 'form-alert is-visible is-' + type;
 }
+
+/** Oculta la alerta general. */
 function clearAlert() {
-  if (!formAlert) return;
   formAlert.textContent = '';
   formAlert.className = 'form-alert';
+  formAlert.setAttribute('role', 'alert');
 }
 
-// --- Errores por campo ---
-function setFieldError(id, message) {
-  const errorEl = $('err-' + id);
-  const field = $(id);
-  if (errorEl) errorEl.textContent = message;
-  if (field) {
+/**
+ * Muestra u oculta el error de un campo específico.
+ * @param {string} fieldName - Nombre del campo.
+ * @param {string} message - Mensaje de error (vacío para limpiar).
+ */
+function setFieldError(fieldName, message) {
+  const errorEl = document.getElementById('error-' + fieldName);
+  const inputEl = fields[fieldName];
+
+  if (errorEl) {
+    errorEl.textContent = message;
+  }
+
+  if (inputEl) {
     if (message) {
-      field.classList.add('has-error');
-      field.setAttribute('aria-invalid', 'true');
+      inputEl.classList.add('has-error');
+      inputEl.setAttribute('aria-invalid', 'true');
     } else {
-      field.classList.remove('has-error');
-      field.removeAttribute('aria-invalid');
+      inputEl.classList.remove('has-error');
+      inputEl.removeAttribute('aria-invalid');
     }
   }
 }
-function clearAllErrors() {
-  fieldIds.forEach(function (id) { setFieldError(id, ''); });
-  setFieldError('metodoPago', '');
+
+/** Limpia todos los errores de campos. */
+function clearAllFieldErrors() {
+  Object.keys(fields).forEach(function (name) {
+    setFieldError(name, '');
+  });
 }
 
-// --- Resumen ---
-function updateSummary() {
-  const estudiante = normalizeText($('estudiante').value);
-  const nivel = $('nivel').value;
-  const concepto = $('concepto').value;
-  const mes = $('mes').value;
-  const monto = $('monto').value;
-  const method = getSelectedMethod();
-  const bank = BANK_INFO[method];
-
-  $('sum-estudiante').textContent = estudiante || '—';
-  $('sum-nivel').textContent = nivel || '—';
-  $('sum-concepto').textContent = concepto || '—';
-  $('sum-mes').textContent = mes || '—';
-  $('sum-metodo').textContent = bank ? bank.nombre : '—';
-  $('sum-monto').textContent = formatMoney(monto);
+/**
+ * Valida un valor de correo electrónico.
+ * @param {string} email
+ * @returns {boolean}
+ */
+function isValidEmail(email) {
+  // Patrón práctico para validación de correo en cliente
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// --- Panel bancario y boton ---
-function updateBankUI() {
-  const method = getSelectedMethod();
-  const bank = BANK_INFO[method] || BANK_INFO.pichincha;
-  const link = PAYMENT_LINKS[method];
-  const hasLink = isSafeHttpsUrl(link);
-
-  $('bankPanelName').textContent = bank.nombre;
-  $('bankBeneficiario').textContent = bank.beneficiario;
-  $('bankRuc').textContent = bank.ruc;
-  $('bankTipo').textContent = bank.tipo;
-  $('bankCuenta').textContent = bank.cuenta;
-  $('bankCorreo').textContent = bank.correo;
-
-  if (btnText) {
-    btnText.textContent = hasLink
-      ? 'Realizar pago en ' + bank.nombre
-      : 'Ver datos para pagar en ' + bank.nombre;
-  }
+/**
+ * Valida un número de cédula/teléfono (solo dígitos, con longitud razonable).
+ * @param {string} value
+ * @param {number} minLen
+ * @param {number} maxLen
+ * @returns {boolean}
+ */
+function isValidNumeric(value, minLen, maxLen) {
+  return /^\d+$/.test(value) && value.length >= minLen && value.length <= maxLen;
 }
 
-// --- Validacion ---
+/**
+ * Valida un nombre (letras, espacios y caracteres acentuados comunes).
+ * @param {string} value
+ * @returns {boolean}
+ */
+function isValidName(value) {
+  // Permite letras (incluyendo acentos/ñ), espacios, apóstrofes y guiones
+  return /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' -]+$/.test(value);
+}
+
+/**
+ * Valida todo el formulario.
+ * @returns {{isValid: boolean, data: Object}}
+ */
 function validateForm() {
+  let isValid = true;
+
   const data = {
-    estudiante: normalizeText($('estudiante').value),
-    cedulaEstudiante: normalizeText($('cedulaEstudiante').value),
-    nivel: $('nivel').value.trim(),
-    representante: normalizeText($('representante').value),
-    correo: normalizeText($('correo').value),
-    telefono: normalizeText($('telefono').value),
-    concepto: $('concepto').value.trim(),
-    mes: $('mes').value.trim(),
-    monto: $('monto').value.trim(),
-    referencia: normalizeText($('referencia').value),
-    acepto: $('acepto').checked,
-    metodoPago: getSelectedMethod()
+    nombres: fields.nombres.value.trim(),
+    cedula: fields.cedula.value.trim(),
+    correo: fields.correo.value.trim(),
+    telefono: fields.telefono.value.trim(),
+    curso: fields.curso.value.trim(),
+    representante: fields.representante.value.trim()
   };
 
-  let isValid = true;
-  clearAllErrors();
+  // Limpiar errores previos
+  clearAllFieldErrors();
 
-  if (!data.estudiante) { setFieldError('estudiante', 'Ingrese el nombre completo del estudiante.'); isValid = false; }
-  else if (data.estudiante.length < 5) { setFieldError('estudiante', 'El nombre es demasiado corto.'); isValid = false; }
-  else if (!isValidName(data.estudiante)) { setFieldError('estudiante', 'El nombre solo debe contener letras y espacios.'); isValid = false; }
+  // Nombres completos
+  if (!data.nombres) {
+    setFieldError('nombres', 'Ingrese los nombres completos del estudiante.');
+    isValid = false;
+  } else if (data.nombres.length < 5) {
+    setFieldError('nombres', 'El nombre es demasiado corto. Ingrese el nombre completo.');
+    isValid = false;
+  } else if (!isValidName(data.nombres)) {
+    setFieldError('nombres', 'El nombre solo debe contener letras y espacios.');
+    isValid = false;
+  }
 
-  if (!data.cedulaEstudiante) { setFieldError('cedulaEstudiante', 'Ingrese la cedula o ID del estudiante.'); isValid = false; }
-  else if (!isValidNumeric(data.cedulaEstudiante, 6, 15)) { setFieldError('cedulaEstudiante', 'Ingrese un numero valido (6 a 15 digitos).'); isValid = false; }
+  // Cédula
+  if (!data.cedula) {
+    setFieldError('cedula', 'Ingrese el número de cédula.');
+    isValid = false;
+  } else if (!isValidNumeric(data.cedula, 6, 15)) {
+    setFieldError('cedula', 'Ingrese una cédula válida (solo números, entre 6 y 15 dígitos).');
+    isValid = false;
+  }
 
-  if (!data.nivel) { setFieldError('nivel', 'Seleccione el nivel educativo.'); isValid = false; }
+  // Correo
+  if (!data.correo) {
+    setFieldError('correo', 'Ingrese un correo electrónico.');
+    isValid = false;
+  } else if (!isValidEmail(data.correo)) {
+    setFieldError('correo', 'Ingrese un correo electrónico válido (ej.: nombre@dominio.com).');
+    isValid = false;
+  }
 
-  if (!data.representante) { setFieldError('representante', 'Ingrese el nombre del representante.'); isValid = false; }
-  else if (data.representante.length < 5) { setFieldError('representante', 'El nombre es demasiado corto.'); isValid = false; }
-  else if (!isValidName(data.representante)) { setFieldError('representante', 'El nombre solo debe contener letras y espacios.'); isValid = false; }
+  // Teléfono
+  if (!data.telefono) {
+    setFieldError('telefono', 'Ingrese un número de teléfono de contacto.');
+    isValid = false;
+  } else if (!isValidNumeric(data.telefono, 7, 15)) {
+    setFieldError('telefono', 'Ingrese un teléfono válido (solo números, entre 7 y 15 dígitos).');
+    isValid = false;
+  }
 
-  if (!data.correo) { setFieldError('correo', 'Ingrese un correo electronico.'); isValid = false; }
-  else if (!isValidEmail(data.correo)) { setFieldError('correo', 'Ingrese un correo valido (ej.: nombre@dominio.com).'); isValid = false; }
+  // Curso / Nivel
+  if (!data.curso) {
+    setFieldError('curso', 'Seleccione el curso o nivel al que postula.');
+    isValid = false;
+  }
 
-  if (!data.telefono) { setFieldError('telefono', 'Ingrese un telefono de contacto.'); isValid = false; }
-  else if (!isValidNumeric(data.telefono, 7, 15)) { setFieldError('telefono', 'Ingrese un telefono valido (7 a 15 digitos).'); isValid = false; }
-
-  if (!data.concepto) { setFieldError('concepto', 'Seleccione un concepto de pago.'); isValid = false; }
-  if (!data.mes) { setFieldError('mes', 'Seleccione el mes o periodo.'); isValid = false; }
-
-  const montoNum = Number(data.monto);
-  if (!data.monto) { setFieldError('monto', 'Ingrese el monto a pagar.'); isValid = false; }
-  else if (!Number.isFinite(montoNum) || montoNum <= 0) { setFieldError('monto', 'Ingrese un monto valido mayor a 0.'); isValid = false; }
-  else if (montoNum > 10000) { setFieldError('monto', 'El monto parece demasiado alto. Verifique el valor.'); isValid = false; }
-
-  if (!data.metodoPago) { setFieldError('metodoPago', 'Seleccione un metodo de pago.'); isValid = false; }
-  if (!data.acepto) { setFieldError('acepto', 'Debe confirmar que los datos son correctos para continuar.'); isValid = false; }
+  // Representante
+  if (!data.representante) {
+    setFieldError('representante', 'Ingrese el nombre del representante legal.');
+    isValid = false;
+  } else if (data.representante.length < 5) {
+    setFieldError('representante', 'El nombre es demasiado corto. Ingrese el nombre completo.');
+    isValid = false;
+  } else if (!isValidName(data.representante)) {
+    setFieldError('representante', 'El nombre solo debe contener letras y espacios.');
+    isValid = false;
+  }
 
   return { isValid: isValid, data: data };
 }
 
-function setLoading(isLoading) {
-  if (!submitBtn || !btnText) return;
+/**
+ * Activa o desactiva el estado de carga del formulario.
+ * @param {boolean} isLoading
+ */
+function setLoadingState(isLoading) {
   submitBtn.disabled = isLoading;
-  submitBtn.classList.toggle('is-loading', isLoading);
-  if (isLoading) btnText.textContent = 'Procesando...';
-  else updateBankUI();
+
+  if (isLoading) {
+    submitBtn.classList.add('is-loading');
+    btnText.textContent = 'Enviando registro...';
+  } else {
+    submitBtn.classList.remove('is-loading');
+    btnText.textContent = 'Enviar registro';
+  }
 }
 
-// --- Registro opcional (Google Apps Script / backend propio) ---
-async function registrarSolicitud(data) {
-  if (!isSafeHttpsUrl(PAYMENT_ENDPOINT)) {
-    return { skipped: true };
-  }
-
-  const bank = BANK_INFO[data.metodoPago] || {};
+/**
+ * Envía los datos al Google Apps Script usando fetch (FormData).
+ * Se usa FormData para maximizar compatibilidad con Apps Script en hosting estático.
+ * @param {Object} data - Datos validados del formulario.
+ * @returns {Promise<void>}
+ */
+async function submitToGoogleScript(data) {
+  // Armamos el payload con los datos del formulario + marca de tiempo
   const payload = {
-    fecha: new Date().toLocaleString('es-EC', { timeZone: 'America/Guayaquil' }),
-    estudiante: data.estudiante,
-    cedulaEstudiante: data.cedulaEstudiante,
-    nivel: data.nivel,
-    representante: data.representante,
+    nombres: data.nombres,
+    cedula: data.cedula,
     correo: data.correo,
     telefono: data.telefono,
-    concepto: data.concepto,
-    mes: data.mes,
-    monto: Number(data.monto).toFixed(2),
-    referencia: data.referencia,
-    metodoPago: bank.nombre || data.metodoPago,
-    estado: 'Iniciado'
+    curso: data.curso,
+    representante: data.representante,
+    fechaRegistro: new Date().toLocaleString('es-EC', {
+      timeZone: 'America/Guayaquil',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    })
   };
 
-  // FormData: compatible con Google Apps Script en hosting estatico.
+  // Usamos FormData para evitar problemas de preflight CORS con Apps Script
   const formData = new FormData();
-  Object.keys(payload).forEach(function (key) { formData.append(key, payload[key]); });
+  Object.keys(payload).forEach(function (key) {
+    formData.append(key, payload[key]);
+  });
 
-  await fetch(PAYMENT_ENDPOINT, { method: 'POST', body: formData, mode: 'no-cors' });
-  return { skipped: false };
+  // Nota: 'no-cors' permite enviar la petición desde GitHub Pages a Apps Script.
+  // La respuesta será "opaca" (no legible), pero los datos sí llegan a la hoja.
+  const response = await fetch(SCRIPT_URL, {
+    method: 'POST',
+    body: formData,
+    mode: 'no-cors'
+  });
+
+  // Con mode: 'no-cors' no podemos leer el cuerpo de la respuesta.
+  // Si no hubo excepción de red, consideramos el envío exitoso.
+  return response;
 }
 
-// --- Envio ---
+/**
+ * Maneja el envío del formulario.
+ * @param {SubmitEvent} event
+ */
 async function handleSubmit(event) {
   event.preventDefault();
   clearAlert();
 
+  // Verificar que la URL del script esté configurada
+  if (!SCRIPT_URL || SCRIPT_URL === 'PEGA_AQUI_TU_URL') {
+    showAlert(
+      '⚠️ El formulario aún no está conectado. Configure la variable SCRIPT_URL en el archivo script.js con la URL de su Google Apps Script.',
+      'error'
+    );
+    return;
+  }
+
+  // Validar
   const result = validateForm();
   if (!result.isValid) {
     showAlert('Por favor, corrija los campos marcados antes de continuar.', 'error');
-    const firstInvalid = form.querySelector('[aria-invalid="true"], .has-error');
-    if (firstInvalid && firstInvalid.focus) firstInvalid.focus({ preventScroll: false });
+    // Enfocar el primer campo con error
+    const firstInvalid = form.querySelector('.has-error');
+    if (firstInvalid) {
+      firstInvalid.focus({ preventScroll: false });
+    }
     return;
   }
 
-  const data = result.data;
-  const bank = BANK_INFO[data.metodoPago] || { nombre: 'la entidad seleccionada', correo: 'secretaria@pedroschumacher.edu.ec' };
-  const link = PAYMENT_LINKS[data.metodoPago];
-  const hasLink = isSafeHttpsUrl(link);
-
-  // Si hay un link configurado pero no es HTTPS seguro, bloquear.
-  if (!isPlaceholderUrl(link) && !hasLink) {
-    showAlert('El enlace de pago configurado no es seguro. Use un enlace oficial HTTPS.', 'error');
-    return;
-  }
-
-  setLoading(true);
-  showAlert('Procesando su solicitud. Por favor, espere...', 'loading');
+  // Enviar
+  setLoadingState(true);
+  showAlert('Enviando registro... Por favor, espere un momento.', 'loading');
 
   try {
-    await registrarSolicitud(data);
+    await submitToGoogleScript(result.data);
 
-    if (hasLink) {
-      showAlert('Solicitud registrada. Redirigiendo al canal oficial de ' + bank.nombre + '...', 'loading');
-      setTimeout(function () {
-        window.open(link, '_blank', 'noopener,noreferrer');
-        setLoading(false);
-        showAlert('Se abrio el canal de pago de ' + bank.nombre + ' en una nueva pestana. Complete el pago y conserve su comprobante.', 'success');
-      }, 500);
-      return;
-    }
+    // Éxito: limpiar formulario y mostrar confirmación
+    form.reset();
+    clearAllFieldErrors();
+    showAlert(
+      '✅ ¡Registro enviado con éxito! Hemos recibido la información del estudiante. Nuestro equipo de admisiones se pondrá en contacto con usted pronto.',
+      'success'
+    );
 
-    // Sin link configurado: mostrar instrucciones claras
-    showAlert('Solicitud registrada. Para completar el pago en ' + bank.nombre + ', realice la transferencia con los datos mostrados y envie el comprobante a secretaria al correo ' + bank.correo + ' o presentelo en ventanilla. (El enlace directo oficial se configurara en el sistema cuando la institucion lo proporcione).', 'success');
-    $('bankPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Llevar la vista a la alerta para que el usuario la vea
+    formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch (error) {
-    console.error('Error al procesar el pago:', error);
-    showAlert('No se pudo procesar la solicitud. Verifique su conexion e intente nuevamente. Tambien puede comunicarse al (05) 233-0149.', 'error');
+    console.error('Error al enviar el registro:', error);
+    showAlert(
+      '❌ No se pudo enviar el registro. Verifique su conexión a internet e intente nuevamente. Si el problema persiste, contáctenos por correo o teléfono.',
+      'error'
+    );
   } finally {
-    if (!hasLink) setLoading(false);
+    setLoadingState(false);
   }
 }
 
-// --- Listeners ---
-if (form) {
-  form.addEventListener('submit', handleSubmit);
+// --- Validación en tiempo real (limpia el error al corregir) ---
+Object.keys(fields).forEach(function (name) {
+  const field = fields[name];
+  const eventType = field.tagName === 'SELECT' ? 'change' : 'input';
 
-  ['estudiante', 'nivel', 'concepto', 'mes', 'monto'].forEach(function (id) {
-    const el = $(id);
-    if (!el) return;
-    const evt = (el.tagName === 'SELECT') ? 'change' : 'input';
-    el.addEventListener(evt, updateSummary);
+  field.addEventListener(eventType, function () {
+    // Si el campo tenía error, revalidamos solo ese campo al escribir
+    if (field.classList.contains('has-error')) {
+      // Revalidar de forma simple: ejecutar validación completa pero solo actualizar este campo
+      const result = validateForm();
+      // Si ya no hay errores globales y la alerta era de error de validación, limpiarla
+      if (result.isValid && formAlert.classList.contains('is-error')) {
+        clearAlert();
+      }
+    }
   });
+});
 
-  document.querySelectorAll('input[name="metodoPago"]').forEach(function (radio) {
-    radio.addEventListener('change', function () {
-      setFieldError('metodoPago', '');
-      updateBankUI();
-      updateSummary();
-    });
-  });
-
-  const acepto = $('acepto');
-  if (acepto) {
-    acepto.addEventListener('change', function () {
-      if (acepto.checked) setFieldError('acepto', '');
-    });
-  }
-
-  fieldIds.forEach(function (id) {
-    const el = $(id);
-    if (!el) return;
-    const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
-    el.addEventListener(evt, function () {
-      if (el.classList && el.classList.contains('has-error')) setFieldError(id, '');
-    });
-  });
-}
-
-// Init
-updateSummary();
-updateBankUI();
+// --- Envío del formulario ---
+form.addEventListener('submit', handleSubmit);
